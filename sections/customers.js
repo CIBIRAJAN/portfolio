@@ -1,167 +1,109 @@
 /**
  * @file customers.js
- * @description Customer Reviews Section Web Component
+ * @description "Who I build for" section: the real users of each project
  * @module sections/customers
  * 
  * COMMANDS:
- * - render(): Renders the customer feedback marquee.
+ * - render(): Renders the audience cards marquee.
  * - initSwipe(): Enables card-swiping interaction for touch devices.
  */
 
 class CustomerReviews extends HTMLElement {
-    constructor() {
-        super();
-        this.supabase = null;
+    connectedCallback() {
+        try { localStorage.removeItem('portfolio_reviews'); } catch (e) {}
+        this.render(this.getAudiences());
     }
 
-    async connectedCallback() {
-        let reviews = null;
-        try {
-            const cached = localStorage.getItem('portfolio_reviews');
-            if (cached) {
-                reviews = JSON.parse(cached);
-            }
-        } catch (e) {}
-
-        if (reviews && reviews.length > 0) {
-            this.render(reviews);
-        } else {
-            // Render default fallbacks immediately
-            reviews = this.getFallbackReviews();
-            this.render(reviews);
-        }
-        
-        try {
-            await this.waitForSupabase();
-            
-            const { data: remoteReviews, error } = await this.supabase
-                .from('customers')
-                .select('*')
-                .eq('is_archive', false)
-                .order('created_at', { ascending: true });
-
-            if (error) throw error;
-            
-            if (remoteReviews) {
-                const dataChanged = JSON.stringify(reviews) !== JSON.stringify(remoteReviews);
-                if (dataChanged) {
-                    this.render(remoteReviews);
-                    try {
-                        localStorage.setItem('portfolio_reviews', JSON.stringify(remoteReviews));
-                    } catch (e) {}
-                }
-            }
-        } catch (error) {
-            console.error('Failed to load customers from Supabase in background:', error);
-        }
-    }
-
-    getFallbackReviews() {
+    // Who each project is built for. No invented names or quotes: each card
+    // describes the real users of a project and what it does for them.
+    getAudiences() {
         return [
             {
-                name: "Sarah Jenkins",
-                role: "CEO, BloomCell",
-                review: "Cibirajan's ability to translate complex logic into seamless UI is unmatched. He didn't just build the app; he refined our entire product strategy.",
-                avatar: "https://kfcqfaqkxbsvjatzjxfd.supabase.co/storage/v1/object/public/portfolio/avatars/avatar-1.png",
-                rating: 5,
-                bg_class: "bg-lime",
-                tilt_class: "tilt-left"
+                audience: 'Insurance agents',
+                text: 'Every month an agent rings dozens of clients about the same dues. AgentGo reads the due-list PDF and makes those reminder calls in Tamil or English, so the agent only follows up where a person is needed.',
+                project: 'AgentGo', initials: 'AG', stack: 'Voice AI · Flutter',
+                id: 'c3bac5f9-b445-44b2-ba85-f2afbb101e39', bg_class: 'bg-lime', tilt_class: 'tilt-left'
             },
             {
-                name: "Arjun Mehta",
-                role: "CTO, Webiz",
-                review: "A rare engineer who understands business goals. The Edge Functions we implemented are handling 50k+ daily calls without a hitch.",
-                avatar: "https://kfcqfaqkxbsvjatzjxfd.supabase.co/storage/v1/object/public/portfolio/avatars/avatar-2.png",
-                rating: 5,
-                bg_class: "bg-dark",
-                tilt_class: "tilt-right"
+                audience: 'People who watch the markets',
+                text: 'I built this one for myself first: a single screen that checks 40-odd stocks and coins with RSI, MACD and volume, and tells me which three are worth opening a chart for.',
+                project: 'Market Analyser', initials: 'MA', stack: 'pandas · FastAPI',
+                id: 'market-analyser', bg_class: 'bg-dark', tilt_class: 'tilt-right'
             },
             {
-                name: "Elena Rodriguez",
-                role: "VP Product, Nexus",
-                review: "The dashboard he designed is hands down the best internal tool we've ever used. Clean, intuitive, and incredibly fast.",
-                avatar: "https://kfcqfaqkxbsvjatzjxfd.supabase.co/storage/v1/object/public/portfolio/avatars/avatar-3.png",
-                rating: 5,
-                bg_class: "bg-cream",
-                tilt_class: "tilt-left"
+                audience: 'Small farmers',
+                text: 'Enter your location, soil and land size and get a weather outlook, the crops that suit the field and a rough cost-and-profit estimate, with a chatbot for the follow-up questions.',
+                project: 'AI Agriculture', initials: 'AI', stack: 'ML · Forecasting',
+                id: 'a83c2fb4-7251-496a-8361-e15345953677', bg_class: 'bg-cream', tilt_class: 'tilt-left'
             },
             {
-                name: "Chen Wei",
-                role: "Lead Engineer, FlowOps",
-                review: "From design to deployment, the process was seamless. Cibirajan takes ownership of everything he touches.",
-                avatar: "https://kfcqfaqkxbsvjatzjxfd.supabase.co/storage/v1/object/public/portfolio/avatars/avatar-4.png",
-                rating: 5,
-                bg_class: "bg-lime",
-                tilt_class: "tilt-right"
+                audience: 'Self-taught developers',
+                text: 'Learning alone, the hard part is knowing what to do today. Kordexa sits inside your coding agent and hands you one topic, one thing to build and a few sourced links every morning.',
+                project: 'Kordexa', initials: 'KX', stack: 'Node.js · AI agents',
+                id: 'kordexa', bg_class: 'bg-lime', tilt_class: 'tilt-right'
+            },
+            {
+                audience: 'Commission-based crypto teams',
+                text: 'They were running accounts, coin prices, salaries and expenses across spreadsheets. EarnTrack keeps it all in one place and works out the profit on its own.',
+                project: 'EarnTrack', initials: 'ET', stack: 'Next.js · Supabase',
+                id: '996db255-8b74-42cb-b76d-73a4e36cd701', bg_class: 'bg-dark', tilt_class: 'tilt-left'
+            },
+            {
+                audience: 'Doctors screening for heart risk',
+                text: 'My final-year project: 13 routine clinical values in, an early-risk flag out, and the decision path shown so a doctor can see exactly why.',
+                project: 'Cardio Forecasting', initials: 'CF', stack: 'Python · Decision Tree',
+                id: '846cd90b-c500-4e9a-8405-7cf56de13ea1', bg_class: 'bg-cream', tilt_class: 'tilt-right'
+            },
+            {
+                audience: 'Riders without the app',
+                text: 'Book a vehicle from any phone browser, nothing to install: see what is nearby, confirm with an OTP, and both rider and owner get the booking.',
+                project: 'Transport Booking', initials: 'TB', stack: 'PHP · MySQL',
+                id: 'dda4236c-73cb-430f-831a-41b840d7aed6', bg_class: 'bg-lime', tilt_class: 'tilt-left'
             }
         ];
     }
 
-    async waitForSupabase() {
-        return new Promise((resolve) => {
-            const check = () => {
-                if (window.supabase) {
-                    this.supabase = window.supabase.createClient(
-                        'https://kfcqfaqkxbsvjatzjxfd.supabase.co',
-                        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmY3FmYXFreGJzdmphdHpqeGZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3NDg4ODksImV4cCI6MjA4OTMyNDg4OX0.ReAzLZ_uxSeXoNIIA0oTSnjdvNjP48HxpMA_X6BpXbs'
-                    );
-                    resolve();
-                } else {
-                    setTimeout(check, 50);
-                }
-            };
-            check();
-        });
-    }
-
-    renderLoading() {
-        // Kept for backward compatibility
-    }
-
-    render(reviews) {
-        if (!reviews || reviews.length === 0) {
-            this.innerHTML = '';
-            return;
-        }
-        const pathPrefix = this.getPathPrefix ? this.getPathPrefix() : '';
+    render(items) {
+        const pathPrefix = this.getPathPrefix();
         const getGlassProps = (bgClass) => {
             if (bgClass === 'bg-lime') {
                 return 'background-opacity="0.55" brightness="92" saturation="1.5"';
             } else if (bgClass === 'bg-dark') {
                 return 'background-opacity="0.85" brightness="25" saturation="1.1"';
-            } else {
-                return 'background-opacity="0.45" brightness="85" saturation="1.3"';
             }
+            return 'background-opacity="0.45" brightness="85" saturation="1.3"';
         };
 
-        const reviewCards = reviews.map(review => `
-            <glass-surface class="customer-card ${review.tilt_class}" border-radius="32" width="450" height="auto" ${getGlassProps(review.bg_class)}>
-                <div style="padding: 30px; box-sizing: border-box; width: 100%; text-align: left;">
-                    <div class="rating" style="color: var(--accent-gold); margin-bottom: 20px; font-size: 1rem; letter-spacing: 2px;">${'★'.repeat(review.rating)}</div>
-                    <p class="review-text" style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 24px; color: var(--text-primary);">"${review.review}"</p>
-                    <div class="customer-meta" style="display: flex; align-items: center; gap: 16px;">
-                        <img src="${review.avatar.startsWith('http') ? review.avatar : pathPrefix + review.avatar}" alt="${review.name}" class="customer-avatar" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(255, 255, 255, 0.1);">
+        const cards = items.map(item => `
+            <glass-surface class="customer-card audience-card ${item.bg_class} ${item.tilt_class}" border-radius="32" width="450" height="auto" ${getGlassProps(item.bg_class)}>
+                <a class="audience-inner" href="${pathPrefix}projects/project-detail.html?id=${item.id}">
+                    <div class="audience-for">Built for</div>
+                    <div class="audience-name">${item.audience}</div>
+                    <p class="review-text audience-text">${item.text}</p>
+                    <div class="customer-meta">
+                        <span class="audience-mark">${item.initials}</span>
                         <div>
-                            <div class="customer-name" style="font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--text-primary);">${review.name}</div>
-                            <div class="customer-role" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">${review.role}</div>
+                            <div class="customer-name">${item.project}</div>
+                            <div class="customer-role">${item.stack}</div>
                         </div>
+                        <span class="audience-arrow" aria-hidden="true">→</span>
                     </div>
-                </div>
+                </a>
             </glass-surface>
         `).join('');
 
         this.innerHTML = `
             <section class="section section-customers" id="customers">
                 <div class="section-header text-center">
-                    <span class="section-label">🤝 Collaboration</span>
-                    <h2 class="section-title">Our Happy Customers</h2>
-                    <p class="section-subtitle">Real feedback from teams I've helped scale and succeed.</p>
+                    <span class="section-label">Who I build for</span>
+                    <h2 class="section-title">Built for <em>real</em> people</h2>
+                    <p class="section-subtitle">No testimonials here yet. Just the people each project is meant to help, and what it actually does for them.</p>
                 </div>
 
                 <div class="marquee-ticker">
                     <div class="ticker-track">
-                        ${reviewCards}
-                        ${reviewCards} <!-- Duplicate for marquee -->
+                        ${cards}
+                        ${cards} <!-- Duplicate for marquee -->
                     </div>
                 </div>
             </section>

@@ -114,10 +114,16 @@ class GlobalFooter extends HTMLElement {
         `).join('');
 
         const socialHtml = socialLinks.map(link => {
-            const isEmoji = !link.icon || link.icon.length <= 2;
-            const iconHtml = isEmoji 
-                ? link.icon || '' 
-                : `<img src="${link.icon.startsWith('http') ? link.icon : pathPrefix + link.icon}" alt="${link.title}" style="width: 20px; height: 20px;">`;
+            const svgIcons = {
+                GitHub: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>',
+                LinkedIn: '<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>',
+                Twitter: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg>',
+                Email: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+            };
+            const iconHtml = svgIcons[link.title]
+                || (link.icon && link.icon.length > 2
+                    ? `<img src="${link.icon.startsWith('http') ? link.icon : pathPrefix + link.icon}" alt="${link.title}" style="width: 20px; height: 20px;">`
+                    : (link.icon || ''));
             
             return `
                 <a href="${link.url}" class="social-circle" title="${link.title}" target="_blank">
@@ -132,9 +138,9 @@ class GlobalFooter extends HTMLElement {
         <section class="section section-launch" id="contact">
             <div class="launch-card-container">
                 <div class="launch-content">
-                    <span class="section-label" style="margin-bottom: 20px;">👉 Let's connect</span>
-                    <h2 class="launch-title">Let's launch together!</h2>
-                    <p class="launch-subtitle">Have an idea or a challenge? Let's connect and build something impactful.</p>
+                    <span class="section-label" style="margin-bottom: 20px;">Say hello</span>
+                    <h2 class="launch-title">Got data that needs answers?</h2>
+                    <p class="launch-subtitle">Tell me what you're working on. Book a 30-minute call, or just email me at <a href="mailto:vcibirajan@gmail.com">vcibirajan@gmail.com</a>.</p>
                     <a href="https://cal.com/cibirajan-v/30min" target="_blank" class="btn-book">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                         Book a Call
@@ -142,7 +148,12 @@ class GlobalFooter extends HTMLElement {
                     </a>
                 </div>
                 <div class="launch-visual">
-                    <img src="${pathPrefix}assets/images/hero/launch-premium.webp" alt="Let's launch together" class="launch-img">
+                    <div class="launch-collage" aria-label="Screens from my projects">
+                        <figure class="lc-shot lc-back"><img src="${pathPrefix}assets/images/projects/previews/kordexa/1.jpg" alt="Kordexa website" loading="lazy"></figure>
+                        <figure class="lc-shot lc-front"><img src="${pathPrefix}assets/images/projects/previews/agentgo/3.jpg" alt="AgentGo AI call screen" loading="lazy"></figure>
+                        <figure class="lc-phone"><img src="${pathPrefix}assets/images/projects/previews/market-analyser/1.jpg" alt="Market Analyser app" loading="lazy"></figure>
+                        <span class="lc-note">real screens, not mockups</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -156,37 +167,37 @@ class GlobalFooter extends HTMLElement {
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--accent-lime)" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                         <span>Cibirajan</span>
                     </div>
-                    <p class="footer-tagline">Crafting digital experiences through elegant code and thoughtful design.</p>
+                    <p class="footer-tagline">I turn raw data into things people use: models, dashboards, apps and the occasional voice agent.</p>
                 </div>
 
                 <!-- Center: Nav Grid -->
                 <div class="footer-nav-grid">
                     <a href="${pathPrefix}index.html#hero" class="nav-grid-item">
-                        <div class="nav-icon">🏠</div>
+                        <div class="nav-icon nav-num">01</div>
                         <div class="nav-text">
                             <span class="nav-title">Home</span>
-                            <span class="nav-sub">Back to overview</span>
+                            <span class="nav-sub">Back to the top</span>
                         </div>
                     </a>
                     <a href="${pathPrefix}index.html#projects" class="nav-grid-item">
-                        <div class="nav-icon">📁</div>
+                        <div class="nav-icon nav-num">02</div>
                         <div class="nav-text">
                             <span class="nav-title">Projects</span>
-                            <span class="nav-sub">Explore my work</span>
+                            <span class="nav-sub">Things I've built</span>
                         </div>
                     </a>
-                    <a href="${pathPrefix}index.html#workethic" class="nav-grid-item">
-                        <div class="nav-icon">📊</div>
+                    <a href="${pathPrefix}pages/blog.html" class="nav-grid-item">
+                        <div class="nav-icon nav-num">03</div>
                         <div class="nav-text">
-                            <span class="nav-title">Journey</span>
-                            <span class="nav-sub">See my process</span>
+                            <span class="nav-title">Blog</span>
+                            <span class="nav-sub">Notes from my projects</span>
                         </div>
                     </a>
                     <a href="${pathPrefix}pages/about-us.html" class="nav-grid-item">
-                        <div class="nav-icon">👤</div>
+                        <div class="nav-icon nav-num">04</div>
                         <div class="nav-text">
-                            <span class="nav-title">Identity</span>
-                            <span class="nav-sub">Know more about me</span>
+                            <span class="nav-title">About</span>
+                            <span class="nav-sub">A bit about me</span>
                         </div>
                     </a>
                 </div>

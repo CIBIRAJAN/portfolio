@@ -603,3 +603,146 @@
         left: 15px;
     }
 }
+
+/* =========================================================
+   Case study: human-touch refresh
+   ========================================================= */
+.project-page-active {
+    --cs-heading: 'Instrument Sans', 'Inter', system-ui, sans-serif;
+    --cs-serif: 'Instrument Serif', Georgia, serif;
+    --cs-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.project-display-title {
+    font-family: var(--cs-heading);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+}
+
+.project-display-title span {
+    font-family: var(--cs-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+/* Fixed-size hero frame: no image can grow past it */
+.cs-showcase {
+    position: relative;
+    width: min(100%, 480px);
+    aspect-ratio: 4 / 3.2;
+    border-radius: 28px;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 20% 10%, #EAF5DF 0%, #D7EBC6 45%, #BFDDA6 100%);
+    box-shadow: 0 30px 60px rgba(30, 77, 18, 0.14);
+    z-index: 2;
+}
+
+.cs-showcase .cs-showcase-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.cs-showcase.has-preview .project-preview { position: absolute; inset: 0; }
+.cs-showcase .project-preview.is-phone .pv-device { height: 86%; }
+.cs-showcase .project-preview.is-browser .pv-device { width: 88%; }
+
+/* Numbers instead of stock icons */
+.summary-icon.cs-num,
+.feature-icon-box.cs-num {
+    font-family: var(--cs-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: #1E4D12;
+    background: #ECF5E6;
+    box-shadow: none;
+}
+
+.summary-text h4 {
+    font-family: var(--cs-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #3F8F2D;
+}
+
+.content-card h2 {
+    font-family: var(--cs-heading);
+    font-weight: 600;
+    font-size: 1.55rem;
+    letter-spacing: -0.02em;
+}
+
+.feature-text-box strong {
+    font-family: var(--cs-heading);
+    font-weight: 600;
+}
+
+.cs-stat-value {
+    font-family: var(--cs-heading) !important;
+    font-size: 1.6rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em;
+    color: #14210F !important;
+    margin-bottom: 4px;
+}
+
+.cs-stat-value.is-accent { color: #3F8F2D !important; }
+
+.cs-stat-label {
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    color: #5A6657 !important;
+}
+
+/* Real screens strip in "The story" */
+.cs-screens {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.cs-screens.is-phone { grid-template-columns: repeat(4, 1fr); }
+
+.cs-screens a {
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(20, 33, 15, 0.1);
+    background: #0F1A0B;
+    transition: transform 0.25s ease;
+}
+
+.cs-screens a:hover { transform: translateY(-3px); }
+
+.cs-screens img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+.cs-screens.is-phone img { aspect-ratio: 9 / 19.5; }
+
+.cs-screens-note {
+    margin-top: 10px !important;
+    font-size: 0.8rem !important;
+    color: #5A6657 !important;
+}
+
+.bottom-cta-card .cta-left p {
+    font-family: var(--cs-heading);
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .cs-showcase { width: 100%; max-width: 420px; margin: 0 auto; }
+    .cs-screens.is-phone { grid-template-columns: repeat(2, 1fr); }
+}

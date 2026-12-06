@@ -16,58 +16,58 @@
     "case_study_label": "CASE STUDY",
     "case_study_data": {
       "title_accent": "Signal Scanner",
-      "hero_subtitle": "A market-analysis engine that pulls stock and crypto data, computes technical indicators with pandas and ranks every asset with a 0–100 boom score. Watchlists adapt to what's trending in AI and tech.",
-      "core_focus": "Turning raw market data into ranked, explainable signals.",
-      "mission": "To surface which stocks and coins show breakout conditions, using transparent indicators rather than black-box tips.",
-      "delivery": "Market Data → Indicators (RSI · MACD · Bollinger) → Boom Score → API → Mobile & Web.",
+      "hero_subtitle": "I wanted one screen that tells me which stocks and coins are worth a look today. It pulls prices from six crypto exchanges and Yahoo Finance, runs the usual indicators in pandas and ranks everything from 0 to 100.",
+      "core_focus": "Checking RSI, MACD and volume across dozens of assets by hand takes most of a morning.",
+      "mission": "I wanted signals I could explain line by line, not tips from a channel.",
+      "delivery": "Prices come in, pandas computes five indicators, simple rules turn them into a score, and FastAPI serves it to the app and the web dashboard.",
       "tech_stack_string": "Python • pandas • NumPy • yfinance • ccxt • FastAPI • Flutter • Next.js",
-      "overview_text": "Market Analyser fetches US and Indian (NSE) stocks through yfinance and crypto from six exchanges through ccxt, falling back to Yahoo Finance if every exchange fails. For each asset it computes RSI, MACD, Bollinger Band width, volume surge and 5- and 10-day momentum, combines them into a 0–100 boom score, and labels each asset hot, warm or cold. It scrapes GitHub Trending and Hacker News to re-weight the watchlist toward trending themes. Caches pre-warm every 10 minutes, so the FastAPI backend answers instantly for the Flutter app and the Next.js dashboard.",
+      "overview_text": "Stocks (US and NSE) come from yfinance. Crypto comes from Binance, KuCoin, OKX, Bybit, Gate.io and Kraken through ccxt, with Yahoo Finance as the fallback when every exchange fails. For each asset I compute RSI, MACD, Bollinger Band width, a volume surge ratio and 5- and 10-day momentum, add them into a 0–100 score and label it hot, warm or cold. A small scraper reads GitHub Trending and Hacker News, so the watchlist leans toward whatever people are talking about that week. The API refreshes its cache every 10 minutes, so the Flutter app opens instantly.",
       "features": [
         {
-          "title": "Multi-Source Data",
-          "desc": "yfinance for NSE and US stocks; ccxt across Binance, KuCoin, OKX, Bybit, Gate.io and Kraken.",
+          "title": "Data from many places",
+          "desc": "yfinance for stocks, ccxt for six crypto exchanges, Yahoo as the backup.",
           "icon": "database"
         },
         {
-          "title": "Indicator Engine",
-          "desc": "RSI, MACD, Bollinger squeeze, volume surge and momentum, all computed with pandas.",
+          "title": "Indicators in pandas",
+          "desc": "RSI, MACD, Bollinger squeeze, volume and momentum, in about 100 lines.",
           "icon": "analytics"
         },
         {
-          "title": "Boom Score",
-          "desc": "Combines the indicators into one 0–100 score with weekly and monthly outlooks.",
+          "title": "One score per asset",
+          "desc": "Plain rules add or take away points, so every score can be traced back.",
           "icon": "award"
         },
         {
-          "title": "Trend-Weighted Watchlist",
-          "desc": "Keyword frequency from GitHub and Hacker News re-ranks the candidate tickers.",
+          "title": "A watchlist that follows the news",
+          "desc": "Keywords from GitHub and Hacker News push trending tickers up the list.",
           "icon": "trending-up"
         }
       ],
       "impact_stats": [
         {
           "value": "6",
-          "label": "Crypto Exchanges",
+          "label": "crypto exchanges",
           "icon": "database"
         },
         {
           "value": "5",
-          "label": "Technical Indicators",
+          "label": "indicators",
           "icon": "analytics"
         },
         {
           "value": "36",
-          "label": "Assets per Scan",
+          "label": "assets in each scan",
           "icon": "grid"
         },
         {
           "value": "10 min",
-          "label": "Cache Refresh",
+          "label": "cache refresh",
           "icon": "clock"
         }
       ],
-      "extra_card_title": "Architecture",
-      "extra_card_text": "A Python analysis agent and a trends scraper feed a FastAPI server that pre-warms its caches in the background. A Flutter mobile app and a Next.js dashboard consume the API. Signals are rule-based and educational, not financial advice.",
+      "extra_card_title": "How it fits together",
+      "extra_card_text": "A Python scanner and a trends scraper feed a FastAPI server. The Flutter app and the Next.js dashboard both read from it. The signals are rules, not predictions, so treat them as a starting point, not financial advice.",
       "extra_stats": [
         {
           "value": "pandas",
@@ -108,31 +108,31 @@
     "is_archive": false,
     "case_study_label": "CASE STUDY",
     "case_study_data": {
-      "mission": "To help detect heart disease early by finding patterns in patients' medical parameters.",
-      "delivery": "Medical Dataset → Preprocessing → Classification Models → Risk Prediction.",
+      "mission": "I wanted to see whether a simple, explainable model could flag risk from data hospitals already collect.",
+      "delivery": "Clean the patient data, try several classifiers, keep the decision tree, and show its answer in a small web form.",
       "features": [
         {
-          "title": "Data Preprocessing",
-          "desc": "Cleans and structures clinical datasets by medical parameter.",
+          "title": "Cleaning the data",
+          "desc": "Fixing types and missing values before any model sees them.",
           "icon": "database"
         },
         {
-          "title": "Model Comparison",
-          "desc": "Benchmarks classification algorithms against each other.",
+          "title": "Comparing models",
+          "desc": "Several classifiers tested on the same data.",
           "icon": "analytics"
         },
         {
-          "title": "Decision Tree Model",
-          "desc": "The best-performing classifier, with interpretable decision paths.",
+          "title": "A tree you can read",
+          "desc": "The decision path shows which values led to the result.",
           "icon": "check-circle"
         },
         {
-          "title": "Risk Prediction",
-          "desc": "Flags patients at risk of heart disease from their parameters.",
+          "title": "Risk flag",
+          "desc": "Enter a patient's values and get an at-risk or not-at-risk answer.",
           "icon": "alert"
         }
       ],
-      "core_focus": "Early cardiovascular risk prediction from clinical data.",
+      "core_focus": "Heart disease is often caught late, even though the warning signs are in routine test results.",
       "extra_stats": [
         {
           "value": "Pandas",
@@ -150,26 +150,25 @@
       "impact_stats": [
         {
           "value": "Decision Tree",
-          "label": "Best-Performing Model",
-          "icon": "award"
+          "label": "the model I kept",
+          "icon": "default"
         },
         {
-          "value": "Classification",
-          "label": "Data-Mining Approach",
-          "icon": "analytics"
+          "value": "13",
+          "label": "clinical inputs",
+          "icon": "default"
         },
         {
           "value": "Python",
-          "label": "End-to-End Pipeline",
-          "icon": "check"
+          "label": "end to end",
+          "icon": "default"
         }
       ],
-      "overview_svg": "<svg viewBox=\"0 0 400 220\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"24\" fill=\"#FCECEE\" opacity=\"0.4\"/><circle cx=\"340\" cy=\"80\" r=\"80\" fill=\"none\" stroke=\"rgba(225, 90, 90, 0.08)\" stroke-width=\"2\"/><rect x=\"50\" y=\"40\" width=\"260\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"rgba(0,0,0,0.02)\" stroke-width=\"2\" filter=\"drop-shadow(0 15px 35px rgba(225, 90, 90, 0.05))\"/><circle cx=\"70\" cy=\"56\" r=\"4\" fill=\"#E15A5A\"/><circle cx=\"80\" cy=\"56\" r=\"4\" fill=\"#E8B03E\"/><circle cx=\"90\" cy=\"56\" r=\"4\" fill=\"#60C14D\"/><path d=\"M70 110 L120 110 L130 90 L140 130 L150 70 L160 120 L170 110 L220 110 L230 90 L240 130 L250 70 L260 120 L270 110 L300 110\" fill=\"none\" stroke=\"#E15A5A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g filter=\"drop-shadow(0 8px 20px rgba(225, 90, 90, 0.2))\"><rect x=\"180\" y=\"125\" width=\"90\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"rgba(225, 90, 90, 0.1)\"/><text x=\"190\" y=\"143\" fill=\"#E15A5A\" font-family=\"Inter\" font-weight=\"800\" font-size=\"12\">72 BPM</text><text x=\"190\" y=\"155\" fill=\"#888\" font-family=\"Inter\" font-weight=\"500\" font-size=\"8\">Heart Rate Sync</text></g><g filter=\"drop-shadow(0 6px 12px rgba(225, 90, 90, 0.15))\"><circle cx=\"70\" cy=\"150\" r=\"18\" fill=\"#E15A5A\"/><path d=\"M70 156 L66 151 A3 3 0 0 1 70 146 A3 3 0 0 1 74 151 Z\" fill=\"#ffffff\"/></g></svg>",
       "title_accent": "Disease Forecasting",
-      "hero_subtitle": "A heart disease prediction system that applies data-mining classification to medical-parameter datasets to flag cardiovascular risk early.",
-      "overview_text": "Heart disease is among the leading causes of death, and early detection changes outcomes. This project organises datasets by medical parameter and analyses them with data-mining classification techniques. Several algorithms were compared, and the Decision Tree classifier produced the highest accuracy, which made it the core prediction model.",
-      "extra_card_text": "Medical-parameter datasets are preprocessed in Python and passed through several classification algorithms. Comparing their accuracy showed the Decision Tree performed best, and its rules stay interpretable for clinicians.",
-      "extra_card_title": "Methodology",
+      "hero_subtitle": "My final-year project: a model that looks at 13 routine clinical values and flags people who may be at risk of heart disease, early enough to send them for proper tests.",
+      "overview_text": "Each record has 13 attributes, things like age, gender, blood pressure and cholesterol, plus whether the patient was diagnosed. I cleaned the data in Python and compared several classification algorithms, and the decision tree came out with the best accuracy. I kept it for another reason too: you can read its rules, so a doctor can see why a patient was flagged. A simple HTML, CSS and JavaScript front end takes the inputs.",
+      "extra_card_text": "Accuracy alone was misleading. Missing an at-risk patient costs far more than a false alarm, so recall mattered more. I wrote a blog post about exactly that.",
+      "extra_card_title": "What I learned",
       "tech_stack_string": "Python • Pandas • scikit-learn • Decision Tree"
     }
   },
@@ -188,31 +187,31 @@
     "is_archive": false,
     "case_study_label": "CASE STUDY",
     "case_study_data": {
-      "mission": "To bridge the gap between complex ML models and practical, everyday farming decisions.",
-      "delivery": "Location · Soil · Land Area → Weather & Crop Models → Recommendations + Chatbot.",
+      "mission": "Most ML research never reaches the field. I wanted the output to be something a farmer could act on.",
+      "delivery": "Three inputs go in, separate models handle weather, crop fit and cost, and the chatbot explains the result in plain words.",
       "features": [
         {
-          "title": "Weather Prediction",
-          "desc": "Location-based forecasts to plan sowing and irrigation.",
+          "title": "Weather outlook",
+          "desc": "Forecasts for the farmer's location, to help plan sowing and watering.",
           "icon": "analytics"
         },
         {
-          "title": "Crop Recommendation",
-          "desc": "Suggests crops suited to the soil conditions and expected weather.",
+          "title": "Crop suggestions",
+          "desc": "Crops that fit the soil and the season ahead.",
           "icon": "check-circle"
         },
         {
-          "title": "Financial Forecasting",
-          "desc": "Estimates the economic outcome of each crop choice.",
+          "title": "Money estimate",
+          "desc": "A rough idea of cost and return for each crop.",
           "icon": "dollar"
         },
         {
-          "title": "Farming Chatbot",
-          "desc": "Answers crop-selection questions in plain language.",
+          "title": "Chatbot",
+          "desc": "Answers \"what should I plant?\" questions in simple language.",
           "icon": "users"
         }
       ],
-      "core_focus": "Data-driven crop and weather decisions for farmers.",
+      "core_focus": "Farmers decide what to plant with unpredictable weather and very little data to go on.",
       "extra_stats": [
         {
           "value": "Python",
@@ -230,31 +229,30 @@
       "impact_stats": [
         {
           "value": "4",
-          "label": "Core Modules",
+          "label": "modules",
           "icon": "grid"
         },
         {
           "value": "3",
-          "label": "User Inputs",
+          "label": "inputs from the farmer",
           "icon": "plus"
         },
         {
           "value": "ML",
-          "label": "Crop & Weather Models",
+          "label": "weather and crop models",
           "icon": "analytics"
         },
         {
           "value": "Paper",
-          "label": "Conference Presentation",
+          "label": "presented at a conference",
           "icon": "award"
         }
       ],
-      "overview_svg": "<svg viewBox=\"0 0 400 220\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"24\" fill=\"#ECF5E6\" opacity=\"0.5\"/><circle cx=\"340\" cy=\"80\" r=\"80\" fill=\"none\" stroke=\"rgba(63, 143, 45, 0.08)\" stroke-width=\"2\"/><circle cx=\"340\" cy=\"80\" r=\"120\" fill=\"none\" stroke=\"rgba(63, 143, 45, 0.04)\" stroke-width=\"2\"/><rect x=\"50\" y=\"40\" width=\"260\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"rgba(0,0,0,0.02)\" stroke-width=\"2\" filter=\"drop-shadow(0 15px 35px rgba(30, 77, 18, 0.05))\"/><circle cx=\"70\" cy=\"56\" r=\"4\" fill=\"#E15A5A\"/><circle cx=\"80\" cy=\"56\" r=\"4\" fill=\"#E8B03E\"/><circle cx=\"90\" cy=\"56\" r=\"4\" fill=\"#60C14D\"/><rect x=\"62\" y=\"70\" width=\"45\" height=\"96\" rx=\"6\" fill=\"#f4f8ef\"/><rect x=\"68\" y=\"78\" width=\"33\" height=\"6\" rx=\"2\" fill=\"#3F8F2D\" opacity=\"0.4\"/><rect x=\"68\" y=\"90\" width=\"25\" height=\"6\" rx=\"2\" fill=\"#3F8F2D\" opacity=\"0.2\"/><rect x=\"68\" y=\"102\" width=\"20\" height=\"6\" rx=\"2\" fill=\"#3F8F2D\" opacity=\"0.2\"/><path d=\"M190 150 C190 110, 180 90, 200 70 C220 90, 210 110, 210 150\" fill=\"none\" stroke=\"#3F8F2D\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M200 95 C215 90, 225 80, 220 70 C210 70, 205 85, 200 95\" fill=\"#69B63D\" opacity=\"0.8\"/><path d=\"M195 115 C180 110, 170 100, 175 90 C185 90, 190 105, 195 115\" fill=\"#69B63D\" opacity=\"0.8\"/><ellipse cx=\"200\" cy=\"150\" rx=\"35\" ry=\"12\" fill=\"none\" stroke=\"#3F8F2D\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><g filter=\"drop-shadow(0 8px 20px rgba(30, 77, 18, 0.08))\"><rect x=\"250\" y=\"80\" width=\"80\" height=\"40\" rx=\"8\" fill=\"#ffffff\"/><text x=\"260\" y=\"98\" fill=\"#1E4D12\" font-family=\"Inter\" font-weight=\"800\" font-size=\"12\">ML</text><text x=\"260\" y=\"112\" fill=\"#888\" font-family=\"Inter\" font-weight=\"500\" font-size=\"8\">Crop Model</text></g><g filter=\"drop-shadow(0 6px 12px rgba(0,0,0,0.05))\"><circle cx=\"130\" cy=\"120\" r=\"16\" fill=\"#3F8F2D\"/><path d=\"M125 120 C125 115, 132 112, 135 115 C135 120, 130 125, 125 120\" fill=\"#ffffff\"/></g></svg>",
       "title_accent": "Prediction System",
-      "hero_subtitle": "An AI-powered farming assistant that turns a farmer's location, soil type and land area into weather forecasts, crop recommendations, financial estimates and chatbot guidance. It was presented as a conference paper.",
-      "overview_text": "Farmers face unpredictable weather, varied soil characteristics and uncertain economic outcomes. This system collects a farmer's location, soil and land area, then runs four modules: location-based weather prediction, crop suitability recommendation, financial forecasting for the chosen crop, and a chatbot that guides crop selection in plain language.",
-      "extra_card_text": "Machine learning models analyse environmental and soil data to predict weather patterns and crop suitability. A simple interface is designed for non-technical farmers.",
-      "extra_card_title": "Technology Approach",
+      "hero_subtitle": "A farming helper that I presented as a conference paper. A farmer types in their location, soil type and land size and gets a weather outlook, crops that suit the field, a rough money estimate and a chatbot for follow-up questions.",
+      "overview_text": "The system asks for just three things: location, soil type and land area. From those it runs four modules: a weather forecast for that location, a crop recommendation based on the soil and expected weather, a financial estimate for the chosen crop, and a chatbot that answers questions about crop choice in simple language.",
+      "extra_card_text": "The hard part was not the models but the interface: three inputs, plain answers, and nothing a non-technical farmer has to learn first.",
+      "extra_card_title": "Keeping it simple",
       "tech_stack_string": "Python • NumPy • Scikit-Learn • FastAPI"
     }
   },
@@ -274,31 +272,31 @@
     "is_archive": false,
     "case_study_label": "CASE STUDY",
     "case_study_data": {
-      "mission": "To give insurance agents a system that tracks clients and dues and makes the reminder calls for them.",
-      "delivery": "Client & Dues Tracking → AI Voice Reminder Calls → Call Analytics Dashboard.",
+      "mission": "I wanted the app to make the boring calls, and the dashboard to show honestly what each call costs.",
+      "delivery": "Upload the due list and tap Auto Call. The server rings clients in batches, retries the ones who didn't pick up and logs every result.",
       "features": [
         {
-          "title": "AI Voice Reminder Calls",
-          "desc": "Bulk and scheduled calls in Tamil or English, processed server-side so they continue after the app closes.",
+          "title": "Reminder calls in Tamil or English",
+          "desc": "Bulk or scheduled, and they keep going after the app is closed.",
           "icon": "bell"
         },
         {
-          "title": "Smart Auto-Retry",
-          "desc": "Unanswered or busy calls are retried automatically and skipped once the due is paid.",
+          "title": "Retries that know when to stop",
+          "desc": "Unanswered calls are tried again at most twice, and skipped once the client pays.",
           "icon": "clock"
         },
         {
-          "title": "Call Analytics",
-          "desc": "An admin dashboard covering answer rate, cost per call, per-agent usage and a profit calculator.",
+          "title": "Cost on the dashboard",
+          "desc": "Answer rate, cost per call and profit, straight from real call logs.",
           "icon": "analytics"
         },
         {
-          "title": "Role-based Security",
-          "desc": "Agents, supervisors and admins, enforced with Postgres row-level security.",
+          "title": "The right access for each role",
+          "desc": "Agents, supervisors and admins each see only what they should.",
           "icon": "lock"
         }
       ],
-      "core_focus": "Automated due-payment collection for insurance agents.",
+      "core_focus": "Chasing monthly dues by phone eats hours an agent could spend selling.",
       "extra_stats": [
         {
           "value": "Flutter",
@@ -316,31 +314,30 @@
       "impact_stats": [
         {
           "value": "2",
-          "label": "Call Languages",
+          "label": "languages",
           "icon": "users"
         },
         {
           "value": "~₹3.5",
-          "label": "Measured Cost / Answered Call",
+          "label": "per answered call, measured",
           "icon": "dollar"
         },
         {
           "value": "2×",
-          "label": "Auto-Retries",
+          "label": "retries at most",
           "icon": "clock"
         },
         {
           "value": "~2 min",
-          "label": "Result Sync",
+          "label": "until results show",
           "icon": "trending-up"
         }
       ],
-      "overview_svg": "<svg viewBox=\"0 0 400 220\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"24\" fill=\"#ECF5E6\" opacity=\"0.5\"/><circle cx=\"340\" cy=\"80\" r=\"80\" fill=\"none\" stroke=\"rgba(63, 143, 45, 0.08)\" stroke-width=\"2\"/><circle cx=\"340\" cy=\"80\" r=\"120\" fill=\"none\" stroke=\"rgba(63, 143, 45, 0.04)\" stroke-width=\"2\"/><rect x=\"50\" y=\"40\" width=\"260\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"rgba(0,0,0,0.02)\" stroke-width=\"2\" filter=\"drop-shadow(0 15px 35px rgba(30, 77, 18, 0.05))\"/><circle cx=\"70\" cy=\"56\" r=\"4\" fill=\"#E15A5A\"/><circle cx=\"80\" cy=\"56\" r=\"4\" fill=\"#E8B03E\"/><circle cx=\"90\" cy=\"56\" r=\"4\" fill=\"#60C14D\"/><rect x=\"62\" y=\"70\" width=\"20\" height=\"96\" rx=\"4\" fill=\"#f4f8ef\"/><circle cx=\"72\" cy=\"82\" r=\"3\" fill=\"#3F8F2D\" opacity=\"0.5\"/><circle cx=\"72\" cy=\"98\" r=\"3\" fill=\"#3F8F2D\" opacity=\"0.3\"/><circle cx=\"72\" cy=\"114\" r=\"3\" fill=\"#3F8F2D\" opacity=\"0.3\"/><circle cx=\"72\" cy=\"130\" r=\"3\" fill=\"#3F8F2D\" opacity=\"0.3\"/><circle cx=\"72\" cy=\"146\" r=\"3\" fill=\"#3F8F2D\" opacity=\"0.3\"/><rect x=\"94\" y=\"70\" width=\"50\" height=\"36\" rx=\"6\" fill=\"#f8fafc\" stroke=\"rgba(63, 143, 45, 0.1)\"/><rect x=\"102\" y=\"76\" width=\"30\" height=\"5\" rx=\"2\" fill=\"#3F8F2D\" opacity=\"0.3\"/><rect x=\"102\" y=\"86\" width=\"20\" height=\"8\" rx=\"2\" fill=\"#3F8F2D\" opacity=\"0.8\"/><rect x=\"150\" y=\"70\" width=\"50\" height=\"36\" rx=\"6\" fill=\"#f8fafc\" stroke=\"rgba(63, 143, 45, 0.1)\"/><rect x=\"158\" y=\"76\" width=\"30\" height=\"5\" rx=\"2\" fill=\"#3F8F2D\" opacity=\"0.3\"/><rect x=\"158\" y=\"86\" width=\"24\" height=\"8\" rx=\"2\" fill=\"#69B63D\" opacity=\"0.8\"/><rect x=\"94\" y=\"114\" width=\"200\" height=\"52\" rx=\"8\" fill=\"#f8fafc\" stroke=\"rgba(0,0,0,0.02)\"/><path d=\"M102 150 C120 145, 130 125, 150 135 C170 145, 180 120, 200 130 C220 140, 230 125, 250 120 C270 115, 280 135, 290 125\" fill=\"none\" stroke=\"#3F8F2D\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"250\" cy=\"120\" r=\"4\" fill=\"#3F8F2D\"/><g filter=\"drop-shadow(0 8px 20px rgba(30, 77, 18, 0.08))\"><rect x=\"25\" y=\"120\" width=\"48\" height=\"48\" rx=\"24\" fill=\"#ffffff\"/><circle cx=\"49\" cy=\"144\" r=\"16\" fill=\"#ECF5E6\"/><path d=\"M49 144 a3 3 0 1 0 0-6 3 3 0 0 0 0 6z\" fill=\"#3F8F2D\"/><path d=\"M43 149 a6 6 0 0 1 12 0\" fill=\"#3F8F2D\"/></g><g filter=\"drop-shadow(0 10px 25px rgba(30, 77, 18, 0.1))\"><rect x=\"280\" y=\"120\" width=\"48\" height=\"48\" rx=\"24\" fill=\"#3F8F2D\"/><path d=\"M294 144 L299 149 L312 136\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>",
       "title_accent": "AI Insurance CRM",
-      "hero_subtitle": "A CRM for insurance agents in which AI voice agents call clients about due payments in Tamil and English, while an admin dashboard tracks answer rates, cost per call and profit.",
-      "overview_text": "AgentGo manages the full client lifecycle for insurance agents: clients, policies, monthly dues and teams of agents and supervisors. Its AI calling module places reminder calls with a voice agent in Tamil or English. Calls run in bulk or on a schedule, retry automatically when unanswered, and stop once the due is paid. Every call is logged with its result, recording and cost, and the admin dashboard turns those logs into answer rates, cost per call and per-agent profit.",
-      "extra_card_text": "The Flutter app and Vite admin dashboard sit on Supabase Postgres with row-level security. Edge Functions trigger calls through an ElevenLabs voice agent, a scheduled job syncs call results every ~2 minutes, and n8n workflows handle automations such as birthday greetings.",
-      "extra_card_title": "Architecture",
+      "hero_subtitle": "Insurance agents spend a big part of each month phoning clients about dues. AgentGo keeps their clients and policies in one app and makes those reminder calls for them, in Tamil or English.",
+      "overview_text": "AgentGo handles clients, policies, monthly dues and teams of agents and supervisors. The calling part uses an AI voice agent that speaks a short reminder with the client's name, policy number and amount. Calls go out in bulk or on a schedule, retry after two hours if nobody answers, and stop once the due is paid. Every call is saved with its result, recording and cost, and the admin dashboard turns that into answer rate, cost per call and profit per plan.",
+      "extra_card_text": "A Flutter app and an admin dashboard on Supabase with row-level security. Edge Functions start the calls through an ElevenLabs voice agent, a job checks results every two minutes, and n8n handles small automations like birthday wishes.",
+      "extra_card_title": "Under the hood",
       "tech_stack_string": "Flutter • Supabase • Edge Functions • ElevenLabs • n8n"
     },
     "preview": {
@@ -369,31 +366,31 @@
     "is_archive": false,
     "case_study_label": "CASE STUDY",
     "case_study_data": {
-      "mission": "To replace spreadsheets with one live view of every account, commission, salary and expense.",
-      "delivery": "Accounts → Coin Purchases → Auto-Commission → Live Price → Income & Profit Dashboard.",
+      "mission": "One screen where every number is calculated, not typed in by hand.",
+      "delivery": "Enter a purchase and the commission is worked out. A live coin price turns it into rupees, and salaries and expenses roll into net profit.",
       "features": [
         {
-          "title": "Auto-Commission Engine",
-          "desc": "Slab-based commission rules calculate earnings as purchases are entered.",
+          "title": "Commission worked out for you",
+          "desc": "Slab rules apply as soon as a purchase is entered.",
           "icon": "settings"
         },
         {
-          "title": "Live Coin Pricing",
-          "desc": "CoinGecko price feed polled every 3 minutes, with a manual fallback.",
+          "title": "Live coin price",
+          "desc": "From CoinGecko every three minutes, with a manual override.",
           "icon": "trending-up"
         },
         {
-          "title": "Profit Analytics",
-          "desc": "Income vs. expense charts, net-profit trends and monthly reports.",
+          "title": "Profit you can trust",
+          "desc": "Income, expenses and monthly reports all come from the same numbers.",
           "icon": "analytics"
         },
         {
-          "title": "Multi-user & Secure",
-          "desc": "Supabase auth with row-level security, so each user sees only their own data.",
+          "title": "Private by default",
+          "desc": "Each user sees only their own accounts.",
           "icon": "lock"
         }
       ],
-      "core_focus": "Live income and profit analytics for a commission-based business.",
+      "core_focus": "Commissions, coin prices, salaries and expenses lived in separate spreadsheets, and nobody knew the real profit.",
       "extra_stats": [
         {
           "value": "Next.js",
@@ -411,30 +408,30 @@
       "impact_stats": [
         {
           "value": "9",
-          "label": "App Modules",
+          "label": "modules",
           "icon": "grid"
         },
         {
           "value": "3 min",
-          "label": "Live Price Refresh",
+          "label": "price refresh",
           "icon": "clock"
         },
         {
           "value": "3",
-          "label": "Platforms (Web · iOS · Android)",
+          "label": "platforms: web, iOS, Android",
           "icon": "users"
         },
         {
           "value": "10",
-          "label": "Expense Categories",
+          "label": "expense categories",
           "icon": "plus"
         }
       ],
       "title_accent": "Crypto Income Manager",
-      "hero_subtitle": "A real-time dashboard for commission-based crypto businesses that combines coin commission tracking, live coin prices, salary income and expenses into one income and profit engine.",
-      "overview_text": "EarnTrack models a business that earns commission coins on customer purchases. Each purchase auto-calculates its commission from configurable slab rules. A live coin price from CoinGecko converts coins into rupee income, and salaries and expenses roll into a single profit engine: coins × live price = crypto income; plus salaries = total income; minus expenses = net profit. The web app and native mobile apps share one Supabase backend with row-level security.",
-      "extra_card_text": "The Next.js 16 web app and the Flutter and Expo mobile apps share one Supabase Postgres backend. Row-level security and a signup trigger seed each new user with demo data. Every number on the dashboard is derived live from the income engine, with no hard-coded totals.",
-      "extra_card_title": "Architecture",
+      "hero_subtitle": "Built for a crypto business that earns commission coins on every customer purchase. It replaces their spreadsheets with one live view of accounts, coin prices, salaries, expenses and profit.",
+      "overview_text": "Every purchase works out its commission from slab rules. A CoinGecko price, checked every three minutes, turns those coins into rupees. After that it's simple arithmetic: coins × price is crypto income, add salaries for total income, take away expenses for net profit. The web app and the mobile apps share one Supabase database, and each user only sees their own data.",
+      "extra_card_text": "A Next.js web app plus Flutter and Expo mobile apps on one Supabase backend. New users get demo data so they can try it straight away. No total on the dashboard is hard-coded.",
+      "extra_card_title": "Under the hood",
       "tech_stack_string": "Next.js • React • TypeScript • Supabase • Flutter • Recharts"
     }
   },
@@ -454,53 +451,53 @@
     "case_study_label": "CASE STUDY",
     "case_study_data": {
       "title_accent": "AI Learning Coach",
-      "hero_subtitle": "One command turns a target job role into an adaptive 30-day plan, sourced research, daily emails and a skill progression card, all running locally inside the AI coding agent you already use.",
-      "core_focus": "Structured, daily skill growth driven by AI agents.",
-      "mission": "To keep learners focused on one practical build each day, with sourced and current references.",
-      "delivery": "Learner Profile → 30-Day Adaptive Plan → Daily Research & Email → Progress Log → Next Skill.",
+      "hero_subtitle": "When you learn on your own, the hard part is knowing what to do today. Kordexa runs inside the AI coding agent you already use and gives you a plan, a daily email and a record of what you actually built.",
+      "core_focus": "Self-learners drown in courses and lose momentum without a plan for the day.",
+      "mission": "I wanted a coach that lives where I already work, in the terminal, and keeps my data on my machine.",
+      "delivery": "Pick a role and a first skill. It writes a 30-day plan, finds a video and a repo for each day, emails it to you and logs your progress.",
       "tech_stack_string": "Node.js • npm CLI • Zero dependencies • SMTP • GitHub Actions",
-      "overview_text": "Kordexa is a zero-dependency Node.js CLI published on npm. It works as a slash command inside AI coding agents. It onboards a learner, generates an adaptive plan of at least 30 days for a target role, finds a concrete top video and GitHub repo for each day, sends the daily plan by email, logs evidence of progress, summarises each week and recommends the next skill when the plan ends.",
+      "overview_text": "Kordexa is a small Node.js CLI on npm with no dependencies. You run it as a slash command in your coding agent. It asks about you and the job you want, writes a plan of at least 30 days, looks up a good video and GitHub repo for each day, emails you the day's plan, keeps a log of what you built and suggests the next skill when the plan ends.",
       "features": [
         {
-          "title": "Adaptive Plans",
-          "desc": "Role-specific plans with a 30-day minimum that adapt to logged progress.",
+          "title": "A plan that adapts",
+          "desc": "At least 30 days, adjusted as you log progress.",
           "icon": "grid"
         },
         {
-          "title": "Sourced Research",
-          "desc": "Resolves a concrete top video and GitHub repo for each day's topic.",
+          "title": "Real links, not search terms",
+          "desc": "A specific video and repo for every day's topic.",
           "icon": "file"
         },
         {
-          "title": "Daily Emails",
-          "desc": "A dependency-free mailer, with scheduled delivery through GitHub Actions.",
+          "title": "Daily email",
+          "desc": "Sent from your own mail account, or by GitHub Actions on a schedule.",
           "icon": "bell"
         },
         {
-          "title": "Progress Tracking",
-          "desc": "Evidence logs, weekly summaries and a terminal progress card.",
+          "title": "Proof of progress",
+          "desc": "A log of what you built, weekly summaries and a progress card.",
           "icon": "analytics"
         }
       ],
       "impact_stats": [
         {
           "value": "0",
-          "label": "Dependencies",
+          "label": "dependencies",
           "icon": "check"
         },
         {
           "value": "30+",
-          "label": "Day Plans",
+          "label": "day plans",
           "icon": "clock"
         },
         {
           "value": "npm",
-          "label": "Published Package",
+          "label": "published package",
           "icon": "award"
         }
       ],
       "extra_card_title": "How it works",
-      "extra_card_text": "The CLI keeps learner state in local JSON files, so the data stays on the learner's machine. Agents call the commands for research, mail, progress and review, and a GitHub Actions workflow delivers the daily email without a browser.",
+      "extra_card_text": "Everything is stored in local JSON files, so nothing leaves your computer. Your agent calls the commands for research, mail and progress, and a GitHub Actions workflow sends the daily email even when your laptop is closed.",
       "extra_stats": [
         {
           "value": "Node.js",
@@ -536,59 +533,60 @@
     "tech": [
       "Python",
       "OpenCV",
-      "Deep Learning"
+      "Deep Learning",
+      "MediaPipe"
     ],
     "is_archive": false,
     "case_study_label": "CASE STUDY",
     "case_study_data": {
       "title_accent": "Detection",
-      "hero_subtitle": "Two real-time computer-vision projects: face detection with bounding boxes, and object recognition with a pre-trained model, both running on a live webcam feed.",
-      "core_focus": "Real-time visual detection from a webcam stream.",
-      "mission": "To apply classic and pre-trained vision models to live video.",
-      "delivery": "Webcam Stream → Frame Processing → Detection Model → Labelled Bounding Boxes.",
-      "tech_stack_string": "Python • OpenCV • Pre-trained models",
-      "overview_text": "Both projects capture frames from the webcam with OpenCV. The face-detection project locates faces in each frame and draws bounding boxes around them in real time. The object-recognition project runs frames through a pre-trained model to recognise and label everyday objects.",
+      "hero_subtitle": "Two small projects from when I started with computer vision: one finds faces in a live webcam feed and draws boxes around them, the other sets up the webcam pipeline for object recognition with a pre-trained model.",
+      "core_focus": "Getting a detector to run live on an ordinary laptop webcam.",
+      "mission": "I wanted to understand the whole loop: camera, model, drawing and frame rate.",
+      "delivery": "Grab a frame, fix the colours, run the detector, draw the boxes, show the frame rate, repeat.",
+      "tech_stack_string": "Python • OpenCV • MediaPipe",
+      "overview_text": "The face detector uses OpenCV for the camera and MediaPipe's face-detection model. Each frame is converted from BGR to RGB, passed to the model, and the faces it finds are drawn back on the frame along with the current FPS. The object-recognition repo sets up the same webcam loop as the base for a pre-trained model.",
       "features": [
         {
-          "title": "Live Video Capture",
-          "desc": "Frame-by-frame processing of the webcam feed with OpenCV.",
+          "title": "Live webcam",
+          "desc": "Frame by frame with OpenCV.",
           "icon": "clock"
         },
         {
-          "title": "Face Detection",
-          "desc": "Locates faces and draws bounding boxes in real time.",
+          "title": "Face boxes",
+          "desc": "MediaPipe finds faces and key points, and I draw them on the frame.",
           "icon": "user"
         },
         {
-          "title": "Object Recognition",
-          "desc": "Recognises everyday objects with a pre-trained model.",
+          "title": "FPS counter",
+          "desc": "So I can see straight away when a change slows things down.",
           "icon": "check-circle"
         },
         {
-          "title": "Lightweight",
-          "desc": "Runs locally in Python with no cloud dependency.",
+          "title": "Runs offline",
+          "desc": "Plain Python on a laptop, no cloud.",
           "icon": "settings"
         }
       ],
       "impact_stats": [
         {
           "value": "Real-time",
-          "label": "Webcam Inference",
-          "icon": "clock"
+          "label": "on a laptop webcam",
+          "icon": "default"
         },
         {
           "value": "2",
-          "label": "Vision Projects",
-          "icon": "grid"
+          "label": "repos",
+          "icon": "default"
         },
         {
           "value": "OpenCV",
-          "label": "Core Library",
-          "icon": "check"
+          "label": "plus MediaPipe",
+          "icon": "default"
         }
       ],
-      "extra_card_title": "Repositories",
-      "extra_card_text": "Source code: github.com/CIBIRAJAN/Face_Detection_Box and github.com/CIBIRAJAN/object_recognition.",
+      "extra_card_title": "The code",
+      "extra_card_text": "github.com/CIBIRAJAN/Face_Detection_Box and github.com/CIBIRAJAN/object_recognition. There's also a line-by-line walkthrough of the face detector on my blog.",
       "extra_stats": [
         {
           "value": "Python",
@@ -616,7 +614,7 @@
     "id": "dd43d5a1-7020-4117-9527-069de1b23e49",
     "title": "SASA — Academic Platform",
     "category": "EdTech Platform",
-    "description": "Seamless Academic & Skill Assessment Platform for integrated performance tracking and real-time student evaluation.",
+    "description": "Student assessment platform that tracks exams, coding challenges and project work together, grouped by skill.",
     "image": "assets/images/projects/admin-dashboard.png",
     "link": "projects/project-sasa.html",
     "tech": [
@@ -627,31 +625,31 @@
     "is_archive": false,
     "case_study_label": "CASE STUDY",
     "case_study_data": {
-      "mission": "To provide a data-rich assessment platform that balances academic rigor with real-world skill tracking.",
-      "delivery": "Gradebook Engine → Skill Competency Graphs → Dynamic Student Portfolios.",
+      "mission": "Give teachers one place to see exams, coding and project work side by side.",
+      "delivery": "Teachers add assessments, students complete them, and the dashboard groups the results by skill.",
       "features": [
         {
-          "desc": "Dynamic spider charts mapping multi-domain student capabilities.",
-          "icon": "award",
-          "title": "Skill Competency Mapping"
+          "title": "Skills, not just marks",
+          "desc": "Results are grouped by the skill they test.",
+          "icon": "award"
         },
         {
-          "desc": "Dynamic evaluation inputs with instant grade data synchronization.",
-          "icon": "analytics",
-          "title": "Real-time Assessments"
+          "title": "Assessments in one place",
+          "desc": "Exams, coding tasks and projects together.",
+          "icon": "analytics"
         },
         {
-          "desc": "Shared portals and workflows for educators, students, and admins.",
-          "icon": "users",
-          "title": "Unified Onboarding"
+          "title": "Separate views",
+          "desc": "Different screens for teachers, students and admins.",
+          "icon": "users"
         },
         {
-          "desc": "Actionable, data-driven improvement suggestions based on skill telemetry.",
-          "icon": "clock",
-          "title": "Feedback Loop Optimization"
+          "title": "Spotting gaps",
+          "desc": "Class-level views show where students struggle.",
+          "icon": "clock"
         }
       ],
-      "core_focus": "Performance Evaluation & Competency Mapping.",
+      "core_focus": "Exam marks alone say little about what a student can actually do.",
       "extra_stats": [
         {
           "label": "Web App Interface",
@@ -669,31 +667,30 @@
       "impact_stats": [
         {
           "value": "Exams",
-          "label": "Traditional Assessments",
+          "label": "traditional tests",
           "icon": "check"
         },
         {
           "value": "Coding",
-          "label": "Skill Challenges",
+          "label": "skill challenges",
           "icon": "award"
         },
         {
           "value": "Projects",
-          "label": "Real-World Tasks",
+          "label": "real-world tasks",
           "icon": "grid"
         },
         {
           "value": "Analytics",
-          "label": "Educator Insights",
+          "label": "for teachers",
           "icon": "trending-up"
         }
       ],
-      "overview_svg": "<svg viewBox=\"0 0 400 220\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"24\" fill=\"#ECF5E6\" opacity=\"0.5\"/><circle cx=\"340\" cy=\"80\" r=\"80\" fill=\"none\" stroke=\"rgba(63, 143, 45, 0.08)\" stroke-width=\"2\"/><rect x=\"50\" y=\"40\" width=\"260\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"rgba(0,0,0,0.02)\" stroke-width=\"2\" filter=\"drop-shadow(0 15px 35px rgba(30, 77, 18, 0.05))\"/><circle cx=\"70\" cy=\"56\" r=\"4\" fill=\"#E15A5A\"/><circle cx=\"80\" cy=\"56\" r=\"4\" fill=\"#E8B03E\"/><circle cx=\"90\" cy=\"56\" r=\"4\" fill=\"#60C14D\"/><polygon points=\"180,65 230,80 240,130 180,150 120,120 130,85\" fill=\"none\" stroke=\"#ECF5E6\" stroke-width=\"2\"/><polygon points=\"180,85 210,95 215,120 180,135 145,115 150,95\" fill=\"none\" stroke=\"#ECF5E6\" stroke-width=\"1.5\"/><polygon points=\"180,75 220,88 230,125 180,145 130,118 140,90\" fill=\"rgba(63, 143, 45, 0.15)\" stroke=\"#3F8F2D\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"180\" cy=\"75\" r=\"4.5\" fill=\"#3F8F2D\"/><circle cx=\"220\" cy=\"88\" r=\"4.5\" fill=\"#3F8F2D\"/><circle cx=\"230\" cy=\"125\" r=\"4.5\" fill=\"#3F8F2D\"/><circle cx=\"180\" cy=\"145\" r=\"4.5\" fill=\"#3F8F2D\"/><circle cx=\"130\" cy=\"118\" r=\"4.5\" fill=\"#3F8F2D\"/><text x=\"165\" y=\"60\" fill=\"#1E4D12\" font-family=\"Inter\" font-weight=\"700\" font-size=\"9\">Logic</text><text x=\"235\" y=\"85\" fill=\"#1E4D12\" font-family=\"Inter\" font-weight=\"700\" font-size=\"9\">UI/UX</text><text x=\"238\" y=\"135\" fill=\"#1E4D12\" font-family=\"Inter\" font-weight=\"700\" font-size=\"9\">Data</text><g filter=\"drop-shadow(0 6px 12px rgba(0,0,0,0.05))\"><circle cx=\"75\" cy=\"140\" r=\"16\" fill=\"#3F8F2D\"/><path d=\"M70 140 L74 144 L81 137\" stroke=\"#ffffff\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"/></g></svg>",
       "title_accent": "Academic & Skill Assessment",
-      "hero_subtitle": "A next-generation educational management platform linking traditional performance grades with dynamic technical and soft skill competency tracking.",
-      "overview_text": "SASA represents the next generation of academic management. It moves beyond traditional grading to map specific user skills against academic benchmarks, providing a much clearer picture of student capability and career readiness.",
-      "extra_card_text": "Comprehensive administrative dashboards enable institutions to see aggregate performance trends, filter student cohorts, and pinpoint specific skill gaps for localized curriculum optimizations.",
-      "extra_card_title": "Data & Analytics",
+      "hero_subtitle": "SASA is a student assessment platform. Instead of judging students only by exam marks, it also records coding challenges and project work, so teachers get a fuller picture.",
+      "overview_text": "SASA (Seamless Academic & Skill Assessment) tracks three kinds of work: regular exams, coding challenges and real-world projects. Results are grouped by skill, so it's easier to spot where a student, or a whole class, is falling behind.",
+      "extra_card_text": "The admin view lets a teacher filter by class or cohort and see which skills need more time.",
+      "extra_card_title": "For teachers",
       "tech_stack_string": "React • Node.js • Supabase • PostgreSQL"
     }
   },
@@ -712,31 +709,31 @@
     "is_archive": false,
     "case_study_label": "CASE STUDY",
     "case_study_data": {
-      "mission": "Provide a high-availability transportation booking method that works on all devices via web or lightweight interfaces.",
-      "delivery": "Optimized UX Pipeline → Instant Driver Allocation → Zero-Install Booking.",
+      "mission": "Make booking work on whatever phone people already have, straight from the browser.",
+      "delivery": "Owners register their vehicle and route. A customer shares their location, picks a nearby vehicle, confirms with an OTP and gets a booking confirmation.",
       "features": [
         {
-          "desc": "Instant seat reservation via optimized web portals or lightweight SMS/QR bridges.",
-          "icon": "check-circle",
-          "title": "Zero-Onboarding Booking"
+          "title": "No app to install",
+          "desc": "Everything runs in the browser.",
+          "icon": "check-circle"
         },
         {
-          "desc": "Predictive driver dispatching to ensure minimum wait times and route efficiency.",
-          "icon": "users",
-          "title": "Efficient Resource Allocation"
+          "title": "Vehicles near you",
+          "desc": "Location access lists the vehicles closest to the customer.",
+          "icon": "users"
         },
         {
-          "desc": "Secure, persistent browser sessions giving users live updates on their vehicle status.",
-          "icon": "analytics",
-          "title": "Real-time Tracking"
+          "title": "OTP check",
+          "desc": "Every booking is confirmed with a one-time password.",
+          "icon": "analytics"
         },
         {
-          "desc": "Designed for low-bandwidth environments and legacy mobile device compatibility.",
-          "icon": "award",
-          "title": "High Accessibility"
+          "title": "Two sides",
+          "desc": "Separate flows for customers and vehicle owners.",
+          "icon": "award"
         }
       ],
-      "core_focus": "Efficient Booking Accessibility without high-barrier app installs.",
+      "core_focus": "Plenty of people won't install yet another app just to book a vehicle once.",
       "extra_stats": [
         {
           "value": "PHP",
@@ -754,26 +751,25 @@
       "impact_stats": [
         {
           "value": "0",
-          "label": "Apps to Install",
+          "label": "apps to install",
           "icon": "check"
         },
         {
           "value": "OTP",
-          "label": "Verified Bookings",
+          "label": "verified bookings",
           "icon": "lock"
         },
         {
           "value": "2",
-          "label": "User Roles",
+          "label": "user roles",
           "icon": "users"
         }
       ],
-      "overview_svg": "<svg viewBox=\"0 0 400 220\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"24\" fill=\"#ECF5E6\" opacity=\"0.5\"/><circle cx=\"80\" cy=\"150\" r=\"60\" fill=\"none\" stroke=\"rgba(101, 163, 13, 0.1)\" stroke-width=\"2\"/><circle cx=\"80\" cy=\"150\" r=\"100\" fill=\"none\" stroke=\"rgba(101, 163, 13, 0.05)\" stroke-width=\"2\"/><rect x=\"50\" y=\"40\" width=\"220\" height=\"130\" rx=\"12\" fill=\"#ffffff\" stroke=\"rgba(0,0,0,0.03)\" stroke-width=\"2\" filter=\"drop-shadow(0 10px 20px rgba(0,0,0,0.02))\"/><circle cx=\"65\" cy=\"52\" r=\"4\" fill=\"#ff5f56\"/><circle cx=\"75\" cy=\"52\" r=\"4\" fill=\"#ffbd2e\"/><circle cx=\"85\" cy=\"52\" r=\"4\" fill=\"#27c93f\"/><rect x=\"100\" y=\"49\" width=\"120\" height=\"6\" rx=\"3\" fill=\"#ECF5E6\"/><rect x=\"65\" y=\"70\" width=\"70\" height=\"45\" rx=\"6\" fill=\"#f4f8ef\" stroke=\"rgba(101, 163, 13, 0.1)\"/><rect x=\"145\" y=\"70\" width=\"110\" height=\"15\" rx=\"4\" fill=\"#E8F5E1\"/><rect x=\"145\" y=\"92\" width=\"70\" height=\"8\" rx=\"4\" fill=\"#65a30d\" opacity=\"0.3\"/><rect x=\"145\" y=\"105\" width=\"90\" height=\"8\" rx=\"4\" fill=\"#e2e8f0\"/><rect x=\"65\" y=\"125\" width=\"190\" height=\"35\" rx=\"8\" fill=\"#1E4D12\"/><rect x=\"135\" y=\"138\" width=\"50\" height=\"8\" rx=\"4\" fill=\"#ffffff\"/><path d=\"M330 110 C330 90 310 70 290 70 C270 70 250 90 250 110 C250 130 290 170 290 170 C290 170 330 130 330 110 Z\" fill=\"#84cc16\" opacity=\"0.2\"/><path d=\"M300 100 C300 94.5 295.5 90 290 90 C284.5 90 280 94.5 280 100 C280 105.5 284.5 110 290 110 C295.5 110 300 105.5 300 100 Z\" fill=\"#65a30d\"/><g transform=\"translate(200, 120)\"><ellipse cx=\"60\" cy=\"42\" rx=\"45\" ry=\"6\" fill=\"rgba(0,0,0,0.04)\"/><circle cx=\"35\" cy=\"38\" r=\"8\" fill=\"#1e293b\" stroke=\"#ffffff\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"38\" r=\"8\" fill=\"#1e293b\" stroke=\"#ffffff\" stroke-width=\"2\"/><path d=\"M15 15 C15 10 20 8 30 8 L70 8 C80 8 85 10 90 15 L95 22 C98 25 98 32 95 35 L90 36 L15 36 Z\" fill=\"#ffffff\" filter=\"drop-shadow(0 4px 10px rgba(0,0,0,0.03))\"/><path d=\"M18 10 L65 10 L65 34 L18 34 Z\" fill=\"#E8F5E1\"/><path d=\"M68 12 L82 12 L88 20 L68 20 Z\" fill=\"#65a30d\" opacity=\"0.2\"/><circle cx=\"35\" cy=\"38\" r=\"3\" fill=\"#65a30d\"/><circle cx=\"85\" cy=\"38\" r=\"3\" fill=\"#65a30d\"/></g></svg>",
       "title_accent": "Booking Platform",
-      "hero_subtitle": "A web-first booking system for goods and passenger transport that works in any browser, so neither customers nor vehicle owners need to install an app.",
-      "overview_text": "Vehicle owners register their route, vehicle details and pick-up location. When a customer opens the site and grants location access, it lists available transport near them. The customer picks a vehicle, enters details and verifies with a one-time password (OTP), then receives a booking confirmation.",
-      "extra_card_text": "Utilizes advanced real-time WebSockets and lightweight frontend frameworks to deliver app-like performance within a standard mobile browser environment.",
-      "extra_card_title": "Technology Choice",
+      "hero_subtitle": "A booking site for goods and passenger vehicles that works in any phone browser, so neither customers nor vehicle owners have to install an app.",
+      "overview_text": "Vehicle owners register their route, vehicle details and pick-up point. When a customer opens the site and allows location access, it lists available vehicles near them. The customer picks one, enters their details, verifies with a one-time password and gets a booking confirmation.",
+      "extra_card_text": "A PHP and MySQL backend with plain JavaScript in the browser, kept light so it loads on low-end phones.",
+      "extra_card_title": "Built with",
       "tech_stack_string": "PHP • MySQL • JavaScript • Geolocation"
     }
   },
@@ -781,7 +777,7 @@
     "id": "a9f9a73f-1e6b-465a-845c-c57a5b70d00d",
     "title": "Internal Communication Platform",
     "category": "Secure Comms",
-    "description": "A high-performance secure messaging platform for enterprise collaboration and real-time data sync.",
+    "description": "Internal chat and file-sharing app for teams, with live messaging over Socket.io and Redis caching.",
     "image": "assets/images/projects/admin-dashboard.png",
     "link": "projects/project-internal-comm.html",
     "tech": [
@@ -792,31 +788,31 @@
     "is_archive": false,
     "case_study_label": "CASE STUDY",
     "case_study_data": {
-      "mission": "To enable seamless, real-time collaboration within high-security enterprise environments.",
-      "delivery": "End-to-end Encryption → Instant Data Sync → Audit Logging.",
+      "mission": "Keep work conversations and files in one place the company controls.",
+      "delivery": "Sign in, join your team's channels, and messages and files sync live through WebSockets.",
       "features": [
         {
-          "desc": "Advanced safeguards for internal messages and data transfers.",
-          "icon": "lock",
-          "title": "Encrypted Communication"
+          "title": "Instant messages",
+          "desc": "Socket.io pushes messages the moment they're sent.",
+          "icon": "lock"
         },
         {
-          "desc": "Instant sync across multiple platforms to ensure teams never miss a beat.",
-          "icon": "clock",
-          "title": "Real-time Presence"
+          "title": "File sharing",
+          "desc": "Send documents inside the same conversation.",
+          "icon": "clock"
         },
         {
-          "desc": "Built-in logging and administration tools for enterprise oversight.",
-          "icon": "file",
-          "title": "Audit & Compliance"
+          "title": "Who's online",
+          "desc": "Presence, so you know who's around.",
+          "icon": "file"
         },
         {
-          "desc": "Easily extensible for custom internal workflows and client integrations.",
-          "icon": "settings",
-          "title": "Modular Design"
+          "title": "Quick under load",
+          "desc": "Recent data is cached in Redis.",
+          "icon": "settings"
         }
       ],
-      "core_focus": "Secure Enterprise Communication & Data Privacy.",
+      "core_focus": "Teams were passing files and updates around over personal messaging apps.",
       "extra_stats": [
         {
           "label": "Backend Engine",
@@ -833,32 +829,26 @@
       ],
       "impact_stats": [
         {
-          "value": "E2E",
-          "label": "Encrypted Messaging",
-          "icon": "lock"
-        },
-        {
           "value": "Real-time",
-          "label": "WebSocket Sync",
-          "icon": "trending-up"
+          "label": "WebSocket messaging",
+          "icon": "default"
         },
         {
           "value": "Files",
-          "label": "Secure Exchange",
-          "icon": "file"
+          "label": "shared in chat",
+          "icon": "default"
         },
         {
           "value": "Redis",
-          "label": "Fast Caching",
-          "icon": "database"
+          "label": "caching",
+          "icon": "default"
         }
       ],
-      "overview_svg": "<svg viewBox=\"0 0 400 220\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"24\" fill=\"#ECF5E6\" opacity=\"0.5\"/><circle cx=\"340\" cy=\"80\" r=\"80\" fill=\"none\" stroke=\"rgba(63, 143, 45, 0.08)\" stroke-width=\"2\"/><rect x=\"50\" y=\"40\" width=\"260\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"rgba(0,0,0,0.02)\" stroke-width=\"2\" filter=\"drop-shadow(0 15px 35px rgba(30, 77, 18, 0.05))\"/><circle cx=\"70\" cy=\"56\" r=\"4\" fill=\"#E15A5A\"/><circle cx=\"80\" cy=\"56\" r=\"4\" fill=\"#E8B03E\"/><circle cx=\"90\" cy=\"56\" r=\"4\" fill=\"#60C14D\"/><rect x=\"70\" y=\"80\" width=\"120\" height=\"30\" rx=\"12\" fill=\"#ECF5E6\"/><circle cx=\"85\" cy=\"95\" r=\"8\" fill=\"#3F8F2D\" opacity=\"0.3\"/><rect x=\"100\" y=\"91\" width=\"75\" height=\"8\" rx=\"4\" fill=\"#3F8F2D\" opacity=\"0.5\"/><rect x=\"130\" y=\"120\" width=\"120\" height=\"30\" rx=\"12\" fill=\"#f1f5f9\"/><circle cx=\"235\" cy=\"135\" r=\"8\" fill=\"#64748b\" opacity=\"0.3\"/><rect x=\"145\" y=\"131\" width=\"75\" height=\"8\" rx=\"4\" fill=\"#64748b\" opacity=\"0.5\"/><g filter=\"drop-shadow(0 8px 20px rgba(30, 77, 18, 0.15))\"><circle cx=\"270\" cy=\"95\" r=\"22\" fill=\"#3F8F2D\"/><rect x=\"261\" y=\"92\" width=\"18\" height=\"14\" rx=\"2\" fill=\"#ffffff\"/><path d=\"M265 92 V88 a5 5 0 0 1 10 0v4\" stroke=\"#ffffff\" stroke-width=\"2.5\" fill=\"none\"/></g></svg>",
       "title_accent": "Secure Platform",
-      "hero_subtitle": "An end-to-end encrypted messaging and file exchange suite designed for high-compliance enterprise environments.",
-      "overview_text": "SASA Secure Enterprise Comms is a specialized internal communication tool built for organizations that prioritize data security and real-time responsiveness. It provides a robust architecture for handling sensitive information while maintaining a fluid, modern user experience.",
-      "extra_card_text": "Constructed with Node.js and sophisticated real-time Socket.io channels to provide highly reliable, zero-latency communication performance even under concurrent corporate network loads, cached via Redis memory stores.",
-      "extra_card_title": "Technology Choice",
+      "hero_subtitle": "A chat and file-sharing app for use inside a company, built on Node.js and Socket.io so messages show up the moment they're sent.",
+      "overview_text": "It's an internal messaging tool: channels for teams, direct messages and file sharing, with live updates over Socket.io. Redis keeps recent data in memory so busy channels stay quick.",
+      "extra_card_text": "Node.js and Express on the server, Socket.io for live messaging and Redis for caching.",
+      "extra_card_title": "Built with",
       "tech_stack_string": "Node.js • Express • Socket.io • Redis"
     }
   },
@@ -866,7 +856,7 @@
     "id": "2c5ff661-4b4f-47c9-b968-5d4ef77eedfa",
     "title": "WorkSpace Booking Suite",
     "category": "Enterprise SaaS",
-    "description": "A modern digital initiative for high-performance booking, scalable backend systems, and intuitive coworking UX.",
+    "description": "Desk and meeting-room booking for a shared office, with live availability on web and mobile.",
     "image": "assets/images/projects/webiz-project.png",
     "link": "projects/project-workspace.html",
     "tech": [
@@ -877,31 +867,31 @@
     "is_archive": false,
     "case_study_label": "CASE STUDY",
     "case_study_data": {
-      "mission": "To transform workspace scheduling concepts into practical, user-focused digital solutions.",
-      "delivery": "Custom Desk UX → IoT Door Hardware Sync → Live Room Availability.",
+      "mission": "One place to see what's free and book it in a couple of taps.",
+      "delivery": "Pick a day, see which desks and rooms are free, book one, and everyone sees the update straight away.",
       "features": [
         {
-          "desc": "Complete digital workflows for desk reservations and calendar bookings.",
-          "icon": "grid",
-          "title": "Custom Workspace Management"
+          "title": "Desk booking",
+          "desc": "Reserve a desk for a day or a few hours.",
+          "icon": "grid"
         },
         {
-          "desc": "Direct commands and sync with office smart locks, schedules, and lighting units.",
-          "icon": "settings",
-          "title": "IoT-Driven Efficiency"
+          "title": "Room calendar",
+          "desc": "See which meeting rooms are free and book them.",
+          "icon": "settings"
         },
         {
-          "desc": "Built to handle growing operations from one co-working hub to global locations.",
-          "icon": "database",
-          "title": "Scalable Architecture"
+          "title": "Live availability",
+          "desc": "Bookings update for everyone straight away.",
+          "icon": "database"
         },
         {
-          "desc": "Unified responsive portal across all devices with instant calendar rendering.",
-          "icon": "analytics",
-          "title": "Seamless UX"
+          "title": "Works on any device",
+          "desc": "Built with FlutterFlow for web and mobile.",
+          "icon": "analytics"
         }
       ],
-      "core_focus": "Digital Initiative for Desk & Meeting Booking.",
+      "core_focus": "In shared offices, desks and rooms get double-booked on spreadsheets and whiteboards.",
       "extra_stats": [
         {
           "label": "Frontend Tool",
@@ -919,26 +909,25 @@
       "impact_stats": [
         {
           "value": "Desks",
-          "label": "Smart Scheduling",
-          "icon": "grid"
+          "label": "booking",
+          "icon": "default"
         },
         {
           "value": "Calendar",
-          "label": "Sync",
-          "icon": "clock"
+          "label": "room sync",
+          "icon": "default"
         },
         {
           "value": "IoT",
-          "label": "Office Controls",
-          "icon": "settings"
+          "label": "device hooks",
+          "icon": "default"
         }
       ],
-      "overview_svg": "<svg viewBox=\"0 0 400 220\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"24\" fill=\"#ECF5E6\" opacity=\"0.5\"/><circle cx=\"340\" cy=\"80\" r=\"80\" fill=\"none\" stroke=\"rgba(63, 143, 45, 0.08)\" stroke-width=\"2\"/><rect x=\"50\" y=\"40\" width=\"260\" height=\"140\" rx=\"16\" fill=\"#ffffff\" stroke=\"rgba(0,0,0,0.02)\" stroke-width=\"2\" filter=\"drop-shadow(0 15px 35px rgba(30, 77, 18, 0.05))\"/><circle cx=\"70\" cy=\"56\" r=\"4\" fill=\"#E15A5A\"/><circle cx=\"80\" cy=\"56\" r=\"4\" fill=\"#E8B03E\"/><circle cx=\"90\" cy=\"56\" r=\"4\" fill=\"#60C14D\"/><rect x=\"70\" y=\"80\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ECF5E6\" stroke=\"#3F8F2D\" stroke-width=\"1.5\"/><circle cx=\"90\" cy=\"100\" r=\"8\" fill=\"#3F8F2D\" opacity=\"0.2\"/><rect x=\"130\" y=\"80\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#ECF5E6\" stroke=\"#3F8F2D\" stroke-width=\"1.5\"/><circle cx=\"150\" cy=\"100\" r=\"8\" fill=\"#3F8F2D\" opacity=\"0.2\"/><rect x=\"190\" y=\"80\" width=\"40\" height=\"40\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"130\" width=\"160\" height=\"30\" rx=\"6\" fill=\"#ECF5E6\" stroke=\"#3F8F2D\" stroke-width=\"1.5\"/><text x=\"80\" y=\"148\" fill=\"#1E4D12\" font-family=\"Inter\" font-weight=\"700\" font-size=\"8\">Meeting Room A (Active)</text><g filter=\"drop-shadow(0 8px 20px rgba(30, 77, 18, 0.08))\"><rect x=\"250\" y=\"100\" width=\"90\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"rgba(63, 143, 45, 0.1)\"/><text x=\"258\" y=\"118\" fill=\"#3F8F2D\" font-family=\"Inter\" font-weight=\"800\" font-size=\"10\">Desk #12</text><text x=\"258\" y=\"130\" fill=\"#888\" font-family=\"Inter\" font-weight=\"600\" font-size=\"7\">Booked</text></g></svg>",
       "title_accent": "Office Booking Suite",
-      "hero_subtitle": "An enterprise SaaS platform integrating desk scheduling, calendar synchronization, and IoT office hardware controls.",
-      "overview_text": "WorkSpace is a modern platform focused on building high-performance web and mobile applications for shared workspace environments. It addresses the friction of physical co-working hubs by optimizing calendar booking and desk-level IoT status controls.",
-      "extra_card_text": "Every product is built with an intentional balance of functionality, design, and technology. The focus is not just on building an application, but on creating an engaging digital experience that solves physical space management problems.",
-      "extra_card_title": "Core Philosophy",
+      "hero_subtitle": "An app for booking desks and meeting rooms in a shared office, with live availability so nobody walks over to find the room already taken.",
+      "overview_text": "WorkSpace handles desk and meeting-room bookings for a co-working space. Members see live availability on web or mobile, book a slot, and the calendar updates for everyone. It also has an integration layer for office devices.",
+      "extra_card_text": "FlutterFlow for the app, a Node.js backend and PostgreSQL, plus an integration layer for office devices.",
+      "extra_card_title": "Built with",
       "tech_stack_string": "FlutterFlow • Node.js • PostgreSQL • IoT APIs"
     }
   }

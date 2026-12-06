@@ -3182,3 +3182,218 @@ body.hero-active .nav-logo-text {
         background-position: -200% 0;
     }
 }
+/* =========================================================
+   Human-touch refresh: "Who I build for", "How I work", footer
+   Same type system as the "What I've Built" section.
+   ========================================================= */
+.section-customers .section-label,
+.section-workethic .section-label,
+.section-launch .section-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+}
+
+.section-customers .section-title,
+.workethic-card-container .section-title {
+    font-family: 'Instrument Sans', 'Inter', system-ui, sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: #14210F;
+    text-transform: none;
+}
+
+.section-customers .section-title em,
+.workethic-card-container .section-title .underline-text {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: #3F8F2D;
+    letter-spacing: -0.01em;
+}
+
+.section-customers .section-subtitle,
+.workethic-card-container .section-subtitle {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #5A6657;
+}
+
+/* Audience cards */
+.audience-inner {
+    display: block;
+    padding: 30px 32px;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: left;
+    color: #14210F;
+    text-decoration: none;
+}
+
+.audience-card.bg-dark .audience-inner {
+    color: #F1F7EA;
+    background: linear-gradient(150deg, #1B3312 0%, #14210F 100%);
+    border-radius: 32px;
+}
+
+.audience-for {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 6px;
+}
+
+.audience-name {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 2rem;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.audience-card .audience-text {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+    margin-bottom: 26px;
+    color: inherit;
+    opacity: 0.88;
+}
+
+.audience-card .customer-meta { align-items: center; }
+
+.audience-mark {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Sans', 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    background: #1E4D12;
+    color: #E6F2D9;
+}
+
+.audience-card.bg-dark .audience-mark { background: #E6F2D9; color: #1E4D12; }
+
+.audience-card .customer-name {
+    font-family: 'Instrument Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: inherit;
+}
+
+.audience-card .customer-role { color: inherit; opacity: 0.6; text-transform: none; letter-spacing: 0; font-size: 0.78rem; }
+
+.audience-arrow {
+    margin-left: auto;
+    font-size: 1.2rem;
+    opacity: 0.5;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.audience-card:hover .audience-arrow { transform: translateX(4px); opacity: 1; }
+
+/* Process steps: numbers instead of stock icons */
+.workflow-big-num {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: #1E4D12;
+    transform: translateY(2px);
+}
+
+.workflow-step-title {
+    font-family: 'Instrument Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: -0.015em;
+}
+
+.workflow-step-desc { max-width: 260px; }
+
+.workflow-step-badge {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+}
+
+/* Footer: launch section */
+.launch-title {
+    font-family: 'Instrument Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.launch-subtitle a { color: #1E4D12; font-weight: 600; text-underline-offset: 3px; }
+
+.launch-collage {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 1.25;
+    margin: 0 auto;
+}
+
+.launch-collage figure { margin: 0; position: absolute; overflow: hidden; background: #0F1A0B; }
+.launch-collage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+.lc-shot {
+    width: 74%;
+    aspect-ratio: 16 / 10;
+    border-radius: 12px;
+    border: 5px solid #0F1A0B;
+    box-shadow: 0 24px 50px rgba(20, 33, 15, 0.22);
+}
+
+.lc-back { top: 2%; left: 0; transform: rotate(-4deg); opacity: 0.92; }
+.lc-front { top: 30%; left: 14%; transform: rotate(2deg); z-index: 2; }
+
+.lc-phone {
+    right: 0;
+    top: 8%;
+    width: 27%;
+    aspect-ratio: 9 / 19.5;
+    border-radius: 22px;
+    border: 5px solid #0F1A0B;
+    z-index: 3;
+    transform: rotate(5deg);
+    box-shadow: 0 24px 50px rgba(20, 33, 15, 0.28);
+}
+
+.lc-note {
+    position: absolute;
+    left: 4%;
+    bottom: -4%;
+    font-family: 'Satisfy', cursive;
+    font-size: 1.25rem;
+    color: #3F8F2D;
+    transform: rotate(-3deg);
+}
+
+/* Footer nav numbers */
+.nav-icon.nav-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1E4D12;
+}
+
+@media (max-width: 768px) {
+    .audience-inner { padding: 24px; }
+    .audience-name { font-size: 1.6rem; }
+    .launch-collage { max-width: 340px; margin-top: 30px; }
+}

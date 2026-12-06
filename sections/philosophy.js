@@ -115,9 +115,9 @@ class WorkPhilosophy extends HTMLElement {
             </div>
 
             <div class="section-header">
-                <span class="section-label">🧠 Logic & Architecture</span>
+                <span class="section-label">How I work</span>
                 <h2 class="section-title"><span class="underline-text">My</span> Process</h2>
-                <p class="section-subtitle">Deep systems thinking, high-performance architecture, and the philosophy behind my engineering.</p>
+                <p class="section-subtitle">The same four steps, whether it's a stock scanner, a heart-risk model or a voice agent.</p>
             </div>
 
             <div class="workflow-timeline-wrapper">
@@ -141,68 +141,41 @@ class WorkPhilosophy extends HTMLElement {
                     <!-- Column 1: Discovery -->
                     <div class="workflow-column col-discovery">
                         <div class="workflow-node-circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
-                            <span class="workflow-step-num">01</span>
+                            <span class="workflow-big-num">01</span>
                         </div>
-                        <h3 class="workflow-step-title">Discovery</h3>
-                        <p class="workflow-step-desc">Understand problems deeply through research, analysis, and exploration.</p>
-                        <div class="workflow-step-badge">
-                            <span>☆</span> Explore & Understand
-                        </div>
+                        <h3 class="workflow-step-title">Look at the data first</h3>
+                        <p class="workflow-step-desc">Before any model, I open the raw data, read it row by row and write down everything that looks off.</p>
+                        <div class="workflow-step-badge">pandas · notebooks</div>
                     </div>
 
                     <!-- Column 2: Build -->
                     <div class="workflow-column col-build">
                         <div class="workflow-node-circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 20h9"></path>
-                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                            </svg>
-                            <span class="workflow-step-num">02</span>
+                            <span class="workflow-big-num">02</span>
                         </div>
-                        <h3 class="workflow-step-title">Build</h3>
-                        <p class="workflow-step-desc">Design and build scalable, reliable solutions with clean architecture.</p>
-                        <div class="workflow-step-badge">
-                            <span>☆</span> Design & Develop
-                        </div>
+                        <h3 class="workflow-step-title">Start with something simple</h3>
+                        <p class="workflow-step-desc">A rule, a decision tree or a SQL query comes first. If a plain baseline already answers the question, I stop there.</p>
+                        <div class="workflow-step-badge">Baselines first</div>
                     </div>
 
                     <!-- Column 3: Launch -->
                     <div class="workflow-column col-launch">
                         <div class="workflow-node-circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4.5 16.5c-1.5 1.25-2.5 3.5-2.5 3.5s2.25-1 3.5-2.5" />
-                                <path d="M12 12l9-9-3 12-6 3-3-3-3-6 6-3 9 9" />
-                            </svg>
-                            <span class="workflow-step-num">03</span>
+                            <span class="workflow-big-num">03</span>
                         </div>
-                        <h3 class="workflow-step-title">Launch</h3>
-                        <p class="workflow-step-desc">Deploy with confidence and ensure a smooth go-live experience.</p>
-                        <div class="workflow-step-badge">
-                            <span>☆</span> Deploy & Deliver
-                        </div>
+                        <h3 class="workflow-step-title">Put it where people are</h3>
+                        <p class="workflow-step-desc">An API, a dashboard, an app screen or even a phone call. A model nobody can reach isn't finished.</p>
+                        <div class="workflow-step-badge">API · app · dashboard</div>
                     </div>
 
                     <!-- Column 4: Scale -->
                     <div class="workflow-column col-scale">
                         <div class="workflow-node-circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="18" y1="20" x2="18" y2="10"></line>
-                                <line x1="12" y1="20" x2="12" y2="4"></line>
-                                <line x1="6" y1="20" x2="6" y2="14"></line>
-                                <path d="M3 20h18"></path>
-                                <path d="M3 16.5L10 9.5L14 13.5L21 6.5"></path>
-                            </svg>
-                            <span class="workflow-step-num">04</span>
+                            <span class="workflow-big-num">04</span>
                         </div>
-                        <h3 class="workflow-step-title">Scale</h3>
-                        <p class="workflow-step-desc">Optimize, monitor, and scale systems for long-term impact.</p>
-                        <div class="workflow-step-badge">
-                            <span>☆</span> Optimize & Scale
-                        </div>
+                        <h3 class="workflow-step-title">Measure it, then fix it</h3>
+                        <p class="workflow-step-desc">Once it's live I track what it costs and how it behaves, like AgentGo's cost per call, and fix what the numbers show.</p>
+                        <div class="workflow-step-badge">Watch the numbers</div>
                     </div>
                 </div>
             </div>
