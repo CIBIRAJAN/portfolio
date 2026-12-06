@@ -5,7 +5,11 @@
     "excerpt": "How Market Analyser turns 30 days of prices into one score per asset, the exact indicator maths in pandas, and the weighting rules behind the hot, warm and cold buckets.",
     "date": "2026-12-07",
     "category": "Data Analysis",
-    "tags": ["pandas", "Technical indicators", "Python"],
+    "tags": [
+      "pandas",
+      "Technical indicators",
+      "Python"
+    ],
     "cover_word": "RSI · MACD",
     "tone": "green",
     "project": "market-analyser"
@@ -16,7 +20,11 @@
     "excerpt": "What building a cardiovascular-risk classifier on 13 clinical attributes taught me about choosing a model you can explain and a metric that matches the cost of a mistake.",
     "date": "2026-12-09",
     "category": "Machine Learning",
-    "tags": ["scikit-learn", "Classification", "Healthcare"],
+    "tags": [
+      "scikit-learn",
+      "Classification",
+      "Healthcare"
+    ],
     "cover_word": "Recall > Accuracy",
     "tone": "ink",
     "project": "846cd90b-c500-4e9a-8405-7cf56de13ea1"
@@ -27,7 +35,11 @@
     "excerpt": "A 23-second answered call used 166 voice credits. Here is how that becomes ₹3.50 per call, how it sets the pricing plans, and the dashboard that keeps the numbers honest.",
     "date": "2026-12-11",
     "category": "AI Agents",
-    "tags": ["Voice AI", "Unit economics", "Analytics"],
+    "tags": [
+      "Voice AI",
+      "Unit economics",
+      "Analytics"
+    ],
     "cover_word": "₹3.50 / call",
     "tone": "violet",
     "project": "c3bac5f9-b445-44b2-ba85-f2afbb101e39"
@@ -38,7 +50,11 @@
     "excerpt": "Shape, types, missing values, distributions, relationships and leakage: a repeatable exploratory pass in pandas that catches the problems a model will happily learn.",
     "date": "2026-12-14",
     "category": "Data Analysis",
-    "tags": ["EDA", "pandas", "Data quality"],
+    "tags": [
+      "EDA",
+      "pandas",
+      "Data quality"
+    ],
     "cover_word": "EDA first",
     "tone": "sand",
     "project": null
@@ -49,7 +65,11 @@
     "excerpt": "Market Analyser ranks tickers by how often their keywords show up in developer trends. The idea is simple; substring matching, double counting and stale data are not.",
     "date": "2026-12-16",
     "category": "Data Engineering",
-    "tags": ["Web scraping", "NLP basics", "Python"],
+    "tags": [
+      "Web scraping",
+      "NLP basics",
+      "Python"
+    ],
     "cover_word": "Hype → Signal",
     "tone": "green",
     "project": "market-analyser"
@@ -60,9 +80,73 @@
     "excerpt": "A line-by-line walk through a webcam face detector: colour spaces, the writeable flag, drawing detections and measuring FPS, plus what to change before you ship it.",
     "date": "2026-12-18",
     "category": "Computer Vision",
-    "tags": ["OpenCV", "MediaPipe", "Python"],
+    "tags": [
+      "OpenCV",
+      "MediaPipe",
+      "Python"
+    ],
     "cover_word": "40 lines",
     "tone": "ink",
     "project": "computer-vision"
+  },
+  {
+    "slug": "wilder-rsi-vs-simple-rsi",
+    "title": "Wilder's RSI vs Simple RSI: Why Your Numbers Don't Match the Chart",
+    "excerpt": "Two formulas share the name RSI. I measured how far apart they drift over 436 days and why the simple one flagged \"oversold\" almost three times as often.",
+    "date": "2026-12-21",
+    "category": "Data Analysis",
+    "tags": [
+      "pandas",
+      "Technical analysis",
+      "Python"
+    ],
+    "cover_word": "RSI × 2",
+    "tone": "sand",
+    "project": "market-analyser"
+  },
+  {
+    "slug": "fastapi-cache-warming-background-loop",
+    "title": "Caching a Slow Data API with a FastAPI Background Loop",
+    "excerpt": "How Market Analyser answers in milliseconds while a full scan runs every 10 minutes in the background, plus four weak spots I found reviewing it.",
+    "date": "2026-12-23",
+    "category": "Data Engineering",
+    "tags": [
+      "FastAPI",
+      "asyncio",
+      "Caching"
+    ],
+    "cover_word": "10 min",
+    "tone": "green",
+    "project": "market-analyser"
+  },
+  {
+    "slug": "retry-logic-for-ai-calls",
+    "title": "Designing Retry Logic for AI Reminder Calls: Queues, Caps and the Paid Check",
+    "excerpt": "The seven rules behind AgentGo's bulk and retry calls: never call someone who paid, sort failures before retrying, cap and space retries, and make double runs harmless.",
+    "date": "2026-12-25",
+    "category": "AI Agents",
+    "tags": [
+      "Supabase",
+      "TypeScript",
+      "Voice AI"
+    ],
+    "cover_word": "Retry ×2",
+    "tone": "violet",
+    "project": "c3bac5f9-b445-44b2-ba85-f2afbb101e39"
+  },
+  {
+    "slug": "kordexa-learning-coach-in-your-coding-agent",
+    "title": "Building an AI Learning Coach That Lives in Your Coding Agent",
+    "excerpt": "Kordexa's design: let the agent talk and let plain code do anything that must be exact. A 30-day minimum, real links that fail soft, a zero-dependency mailer and evidence-based progress.",
+    "date": "2026-12-28",
+    "category": "AI Agents",
+    "tags": [
+      "Node.js",
+      "AI Agents",
+      "CLI"
+    ],
+    "cover_word": "30 days",
+    "tone": "ink",
+    "project": "kordexa"
   }
 ]

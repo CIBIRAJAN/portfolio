@@ -348,7 +348,8 @@
         "assets/images/projects/previews/agentgo/3.jpg",
         "assets/images/projects/previews/agentgo/4.jpg"
       ]
-    }
+    },
+    "live_url": "https://agentgo-app.vercel.app"
   },
   {
     "id": "996db255-8b74-42cb-b76d-73a4e36cd701",
@@ -433,7 +434,8 @@
       "extra_card_text": "A Next.js web app plus Flutter and Expo mobile apps on one Supabase backend. New users get demo data so they can try it straight away. No total on the dashboard is hard-coded.",
       "extra_card_title": "Under the hood",
       "tech_stack_string": "Next.js • React • TypeScript • Supabase • Flutter • Recharts"
-    }
+    },
+    "live_url": "https://coinly-admin-app.vercel.app"
   },
   {
     "id": "kordexa",
@@ -521,7 +523,8 @@
         "assets/images/projects/previews/kordexa/3.jpg",
         "assets/images/projects/previews/kordexa/4.jpg"
       ]
-    }
+    },
+    "live_url": "https://kordexa-learn.vercel.app"
   },
   {
     "id": "computer-vision",

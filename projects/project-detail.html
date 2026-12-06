@@ -13,7 +13,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="../styles/main.css?v=7">
     <link rel="stylesheet" href="../styles/projects-showcase.css?v=4">
-    <link rel="stylesheet" href="../styles/project-style.css?v=3">
+    <link rel="stylesheet" href="../styles/project-style.css?v=4">
     <style>
         .loading-screen {
             position: fixed;
@@ -43,7 +43,13 @@
     <!-- Cinematic Hero Section -->
     <header class="project-hero-modern">
         <div class="project-hero-content">
-            <div class="project-label-tag" id="dyn-label">● CASE STUDY</div>
+            <div class="cs-label-row">
+                <div class="project-label-tag" id="dyn-label">● CASE STUDY</div>
+                <a class="cs-live-btn" id="dyn-live" href="#" target="_blank" rel="noopener" hidden>
+                    <span class="cs-live-dot"></span>View live project
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+                </a>
+            </div>
             <h1 class="project-display-title" id="dyn-title">Project Title — <br><span style="color: var(--accent-lime);" id="dyn-title-accent">Case Study</span></h1>
             <p class="project-hero-subtitle" id="dyn-subtitle">A specialized platform built for high-performance operations, scalability, and impact.</p>
             <div class="project-tech-pills" id="dyn-tech-pills">
@@ -255,6 +261,12 @@
             // Document Title
             document.title = `${project.title} | Case Study`;
             document.getElementById('dyn-label').innerText = `● ${project.case_study_label || 'CASE STUDY'}`;
+            const liveBtn = document.getElementById('dyn-live');
+            if (project.live_url) {
+                liveBtn.href = project.live_url;
+                liveBtn.title = project.live_url.replace(/^https?:\/\//, '');
+                liveBtn.hidden = false;
+            }
 
             // Display Title & Accent
             const displayTitleEl = document.getElementById('dyn-title');
