@@ -24,13 +24,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;700;900&family=Satisfy&family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;700;900&family=Satisfy&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="../styles/main.css?v=7">
+    <link rel="stylesheet" href="../styles/main.css?v=10">
     
     <!-- Component Scripts -->
     <script src="../scripts/glass-surface.js?v=2" defer></script><script src="../components/nav.js" defer></script>
-    <script src="../components/footer.js?v=2" defer></script>
+    <script src="../components/footer.js?v=3" defer></script>
     <style>
         /* Special About Us Identity Styling */
         .id-page-active {
@@ -237,291 +237,6 @@
             text-transform: uppercase;
         }
 
-        /* Timeline Redesign — Identity Style */
-        .id-timeline-section {
-            padding: 120px 24px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .id-timeline-grid {
-            position: relative;
-            margin-top: 60px;
-            display: flex;
-            flex-direction: column;
-            gap: 48px;
-        }
-
-        .id-timeline-grid::before {
-            content: '';
-            position: absolute;
-            left: 220px; /* Center of the 80px wide node column (180px left + 40px half of node column) */
-            top: 40px;
-            bottom: 40px;
-            width: 2px;
-            background-color: var(--accent-lime);
-            z-index: 1;
-            opacity: 0.6;
-        }
-
-        .id-timeline-item {
-            display: grid;
-            grid-template-columns: 180px 80px 1fr;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .id-timeline-left {
-            text-align: right;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            justify-content: center;
-        }
-
-        .id-year {
-            font-family: var(--font-display);
-            font-size: 2.4rem;
-            font-weight: 950;
-            color: var(--accent-lime);
-            line-height: 1;
-            margin-bottom: 6px;
-        }
-
-        .id-year-sub {
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .id-year-line {
-            width: 32px;
-            height: 2px;
-            background-color: var(--accent-lime);
-            opacity: 0.6;
-        }
-
-        .id-timeline-node {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            height: 100%;
-        }
-
-        .id-node-circle {
-            width: 48px;
-            height: 48px;
-            background-color: #ffffff;
-            border: 2px solid var(--accent-lime);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 5;
-            box-shadow: 0 4px 12px rgba(63, 143, 45, 0.15);
-            transition: var(--transition-smooth);
-        }
-
-        .id-timeline-item:hover .id-node-circle {
-            transform: scale(1.1);
-            background-color: var(--accent-lime);
-            color: #ffffff;
-        }
-
-        .id-node-circle svg {
-            width: 22px;
-            height: 22px;
-            color: var(--accent-lime);
-            transition: var(--transition-smooth);
-        }
-
-        .id-timeline-item:hover .id-node-circle svg {
-            color: #ffffff;
-        }
-
-        .id-timeline-card {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 36px 48px;
-            background: var(--glass-bg);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border-radius: var(--radius-medium);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: var(--transition-smooth);
-            gap: 32px;
-        }
-
-        .id-timeline-card:hover {
-            background: rgba(255, 255, 255, 0.65);
-            border-color: var(--accent-lime);
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(63, 143, 45, 0.12);
-        }
-
-        .id-card-content {
-            flex: 1;
-        }
-
-        .id-card-content h3 {
-            font-family: var(--font-display);
-            font-size: 1.6rem;
-            font-weight: 850;
-            margin-bottom: 12px;
-            color: var(--text-primary);
-        }
-
-        .id-card-content p {
-            font-family: var(--font-body);
-            font-size: 1.1rem;
-            line-height: 1.65;
-            color: var(--text-muted);
-        }
-
-        .id-card-illustration {
-            width: 130px;
-            height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .illustration-svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        /* Timeline Quote Box */
-        .timeline-quote-container {
-            display: flex;
-            justify-content: center;
-            width: 100%;
-            margin-top: 56px;
-        }
-
-        .timeline-quote-box {
-            display: inline-flex;
-            align-items: center;
-            gap: 16px;
-            padding: 12px 32px;
-            background-color: rgba(63, 143, 45, 0.08);
-            border: 1px solid rgba(63, 143, 45, 0.15);
-            border-radius: var(--radius-full);
-            max-width: fit-content;
-        }
-
-        .quote-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            background-color: var(--accent-lime);
-            color: #ffffff;
-            border-radius: 50%;
-            font-size: 1.4rem;
-            font-family: var(--font-display);
-            font-weight: 800;
-            line-height: 1;
-            padding-top: 4px;
-        }
-
-        .quote-text {
-            font-family: var(--font-body);
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-
-        @media (max-width: 992px) {
-            .id-timeline-grid::before {
-                display: none;
-            }
-
-            .id-timeline-item {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .id-timeline-left {
-                text-align: left;
-                align-items: flex-start;
-            }
-
-            .id-year-line {
-                display: none;
-            }
-
-            .id-timeline-node {
-                display: none;
-            }
-
-            .id-timeline-card {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 28px;
-                gap: 20px;
-            }
-
-            .id-card-illustration {
-                width: 100%;
-                display: flex;
-                justify-content: center;
-            }
-        }
-
-        /* Resume Previewer CSS */
-        .resume-preview-section {
-            padding: 80px 24px 160px;
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .resume-viewer-container {
-            width: 100%;
-            max-width: 1200px;
-            height: 900px;
-            margin: 0 auto;
-            background: var(--bg-dark);
-            border-radius: var(--radius-large);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .resume-viewer-iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        .resume-header-overlay {
-            padding: 24px;
-            background: var(--bg-cream);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .resume-fallback-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 100%;
-            z-index: 1;
-            padding: 40px;
-        }
-
         @media (max-width: 991px) {
             .id-hero {
                 grid-template-columns: 1fr;
@@ -682,25 +397,123 @@
             }
         }
 
-        /* Desktop Positioning */
-        .desktop-viewer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 5;
-        }
 
-        .mobile-resume-cta {
-            display: none;
+        /* ===== Milestones (rebuilt) ===== */
+        .ms-section { max-width: 1080px; margin: 0 auto; padding: 120px 24px 40px; }
+        .ms-head { text-align: center; margin-bottom: 64px; }
+        .ms-kicker, .rs-kicker {
+            display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
+            letter-spacing: 0.14em; text-transform: uppercase; color: #3f6212;
+            background: rgba(255,255,255,0.55); border: 1px solid rgba(63,98,18,0.15);
+            padding: 7px 14px; border-radius: 999px;
         }
+        .ms-title, .rs-title {
+            font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; letter-spacing: -0.03em;
+            font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.05; color: #14210f; margin: 18px 0 14px; text-transform: none;
+        }
+        .ms-title em, .rs-title em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #3f6212; }
+        .ms-sub, .rs-sub { font-family: 'Inter', sans-serif; font-size: 1.05rem; line-height: 1.6; color: #4b5a45; max-width: 560px; margin: 0 auto; }
 
-        .resume-viewer-iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            border-radius: 40px;
+        .ms-list { position: relative; display: flex; flex-direction: column; gap: 22px; }
+        .ms-list::before {
+            content: ''; position: absolute; left: 148px; top: 24px; bottom: 24px; width: 2px;
+            background: linear-gradient(to bottom, rgba(63,98,18,0.08), rgba(63,98,18,0.35) 70%, #65a30d);
+        }
+        .ms-item { display: grid; grid-template-columns: 120px 56px 1fr; align-items: start; }
+        .ms-year {
+            font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 3rem; line-height: 1;
+            color: #1c2b16; text-align: right; padding-top: 22px;
+        }
+        .ms-year small {
+            display: block; font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 0.66rem;
+            letter-spacing: 0.12em; text-transform: uppercase; color: #5b6b52; margin-top: 8px;
+        }
+        .ms-dot { position: relative; height: 100%; }
+        .ms-dot::after {
+            content: ''; position: absolute; left: 21px; top: 34px; width: 14px; height: 14px; border-radius: 50%;
+            background: #f4f9ec; border: 3px solid #4d7c0f; box-sizing: border-box;
+        }
+        .ms-card {
+            background: rgba(255,255,255,0.62); border: 1px solid rgba(255,255,255,0.75);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-radius: 22px; padding: 26px 30px; box-shadow: 0 10px 30px -18px rgba(20,33,15,0.35);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .ms-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -20px rgba(20,33,15,0.45); }
+        .ms-tag {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+            text-transform: uppercase; color: #4d7c0f;
+        }
+        .ms-card h3 {
+            font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: 1.35rem; letter-spacing: -0.015em;
+            color: #14210f; margin: 8px 0 4px;
+        }
+        .ms-where { font-family: 'Inter', sans-serif; font-size: 0.9rem; color: #5b6b52; margin-bottom: 12px; }
+        .ms-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+        .ms-card li {
+            position: relative; padding-left: 18px; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.55; color: #34422e;
+        }
+        .ms-card li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 2px; background: #65a30d; border-radius: 2px; }
+        .ms-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+        .ms-chips span {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #3f6212;
+            background: rgba(101,163,13,0.1); border: 1px solid rgba(101,163,13,0.18); padding: 4px 10px; border-radius: 999px;
+        }
+        /* "Now" item */
+        .ms-item.is-now .ms-year { color: #3f6212; }
+        .ms-item.is-now .ms-dot::after { background: #84cc16; border-color: #3f6212; box-shadow: 0 0 0 0 rgba(132,204,22,0.6); animation: msPulse 2.2s ease-out infinite; }
+        .ms-item.is-now .ms-card { background: linear-gradient(140deg, #18260f 0%, #22361a 60%, #2c4a1c 100%); border-color: rgba(132,204,22,0.35); }
+        .ms-item.is-now .ms-card h3 { color: #f3f8ec; }
+        .ms-item.is-now .ms-where { color: #b5c9a4; }
+        .ms-item.is-now .ms-card li { color: #dbe7cf; }
+        .ms-item.is-now .ms-tag { color: #a3e635; }
+        .ms-item.is-now .ms-chips span { color: #d9f99d; background: rgba(163,230,53,0.1); border-color: rgba(163,230,53,0.25); }
+        .ms-now-pill {
+            display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; vertical-align: middle;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; color: #14210f;
+            background: #a3e635; padding: 3px 9px; border-radius: 999px;
+        }
+        @keyframes msPulse { 0% { box-shadow: 0 0 0 0 rgba(132,204,22,0.55); } 80%,100% { box-shadow: 0 0 0 12px rgba(132,204,22,0); } }
+
+        /* ===== Resume preview ===== */
+        .rs-section { max-width: 1080px; margin: 0 auto; padding: 100px 24px 60px; }
+        .rs-head { text-align: center; margin-bottom: 40px; }
+        .rs-frame {
+            display: grid; grid-template-columns: 1fr 280px; gap: 0; overflow: hidden;
+            background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.8); border-radius: 26px;
+            box-shadow: 0 24px 60px -30px rgba(20,33,15,0.45);
+        }
+        .rs-viewer { background: #e9eee4; height: 820px; }
+        .rs-viewer iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .rs-side { padding: 32px 28px; display: flex; flex-direction: column; gap: 18px; border-left: 1px solid rgba(20,33,15,0.08); }
+        .rs-side h3 { font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: 1.2rem; color: #14210f; margin: 0; }
+        .rs-meta { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+        .rs-meta li { font-family: 'Inter', sans-serif; font-size: 0.88rem; color: #3f4d39; line-height: 1.45; }
+        .rs-meta b { display: block; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7b62; margin-bottom: 2px; }
+        .rs-actions { display: grid; gap: 10px; margin-top: auto; }
+        .rs-btn {
+            display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
+            font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: transform .2s ease, background .2s ease;
+        }
+        .rs-btn.primary { background: #14210f; color: #fff; }
+        .rs-btn.primary:hover { background: #3f6212; transform: translateY(-1px); }
+        .rs-btn.ghost { background: transparent; color: #14210f; border: 1px solid rgba(20,33,15,0.2); }
+        .rs-btn.ghost:hover { background: rgba(255,255,255,0.7); }
+
+        @media (max-width: 860px) {
+            .ms-list::before { left: 7px; }
+            .ms-item { grid-template-columns: 1fr; padding-left: 30px; position: relative; }
+            .ms-dot { position: absolute; left: 0; top: 0; height: 0; }
+            .ms-dot::after { left: 0; top: 6px; }
+            .ms-year { text-align: left; font-size: 2.2rem; padding: 0 0 12px; }
+            .ms-year small { display: inline; margin-left: 10px; }
+            .ms-card { padding: 22px; }
+            .rs-frame { grid-template-columns: 1fr; }
+            .rs-viewer { height: 520px; }
+            .rs-side { border-left: 0; border-top: 1px solid rgba(20,33,15,0.08); }
+        }
+        @media (max-width: 560px) {
+            .rs-viewer { display: none; }
         }
     </style>
 </head>
@@ -722,7 +535,7 @@
                 <div class="id-cta" style="display: flex; gap: 16px; margin-top: 32px;">
                     <a href="https://cal.com/cibirajan-v/30min" target="_blank" class="nav-btn-pill active">BOOK
                         STRATEGY CALL</a>
-                    <a href="https://kfcqfaqkxbsvjatzjxfd.supabase.co/storage/v1/object/public/resumes/Cibirajan%20V%20Resume.pdf"
+                    <a href="../resume/Cibirajan-V-Resume.pdf"
                         download class="nav-btn-pill" style="background: var(--text-primary); color: #fff;">DOWNLOAD
                         RESUME</a>
                 </div>
@@ -766,347 +579,109 @@
             </div>
         </section>
 
-        <!-- Journey Timeline Area -->
-        <section class="id-timeline-section">
-            <div class="section-header">
-                <span class="section-label">🏛️ Milestones</span>
-                <h2 class="section-title">Technical Odyssey</h2>
-                <p class="section-subtitle" style="margin-top: 12px; font-size: 1.15rem; color: var(--text-muted); max-width: 600px; margin-left: auto; margin-right: auto; font-family: var(--font-body);">Key moments that shaped my journey and technical evolution.</p>
+        <!-- Milestones -->
+        <section class="ms-section" id="milestones">
+            <div class="ms-head">
+                <span class="ms-kicker">Milestones</span>
+                <h2 class="ms-title">How I <em>got here</em></h2>
+                <p class="ms-sub">From my first Python class to a master's in data science, with a few internships and a lot of side projects in between.</p>
             </div>
 
-            <div class="id-timeline-grid">
-                <!-- Item 1 (2021) -->
-                <div class="id-timeline-item">
-                    <div class="id-timeline-left">
-                        <div class="id-year">2021</div>
-                        <div class="id-year-sub">The Beginning</div>
-                        <div class="id-year-line"></div>
-                    </div>
-                    <div class="id-timeline-node">
-                        <div class="id-node-circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22V12"></path>
-                                <path d="M12 12C12 7.5 8.5 4 4 4C4 8.5 7.5 12 12 12Z"></path>
-                                <path d="M12 14C12 10.5 15.5 7 20 7C20 10.5 16.5 14 12 14Z"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="id-timeline-card">
-                        <div class="id-card-content">
-                            <h3>Foundation & First Lines</h3>
-                            <p>Commenced B.Tech in Artificial Intelligence & Machine Learning. Immersed in Python, C, and the mathematical primitives of modern software architecture.</p>
-                        </div>
-                        <div class="id-card-illustration">
-                            <svg class="illustration-svg" viewBox="0 0 150 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="90" cy="50" r="35" fill="rgba(63, 143, 45, 0.06)" />
-                                <rect x="25" y="20" width="70" height="46" rx="4" stroke="#3F8F2D" stroke-width="2" fill="rgba(255, 255, 255, 0.6)" />
-                                <path d="M15 66H105C108 66 110 68 110 71V73H10V71C10 68 12 66 15 66Z" stroke="#3F8F2D" stroke-width="2" fill="rgba(255, 255, 255, 0.8)" />
-                                <line x1="53" y1="70" x2="67" y2="70" stroke="#3F8F2D" stroke-width="1.5" />
-                                <path d="M47 37L40 43L47 49" stroke="#3F8F2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                <path d="M73 37L80 43L73 49" stroke="#3F8F2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                <line x1="63" y1="36" x2="57" y2="50" stroke="#3F8F2D" stroke-width="2" stroke-linecap="round" />
-                                <rect x="95" y="55" width="16" height="16" rx="2" stroke="#3F8F2D" stroke-dasharray="2 2" stroke-width="1.5" fill="none" />
-                            </svg>
-                        </div>
-                    </div>
+            <div class="ms-list">
+                <div class="ms-item">
+                    <div class="ms-year">2021<small>Started</small></div>
+                    <div class="ms-dot"></div>
+                    <article class="ms-card">
+                        <span class="ms-tag">Education</span>
+                        <h3>B.Tech in Artificial Intelligence &amp; Machine Learning</h3>
+                        <div class="ms-where">M.Kumarasamy College of Engineering, Karur · 2021 – 2025</div>
+                        <ul>
+                            <li>Learned the basics properly: Python, Java, statistics and the maths behind ML.</li>
+                            <li>Presented a project at VSB (2022) and took part in a hackathon at SRM Institute (2023).</li>
+                            <li>Built my first full projects: crop and weather prediction for farmers, and app-free transport booking.</li>
+                        </ul>
+                        <div class="ms-chips"><span>Python</span><span>Java</span><span>Machine Learning</span></div>
+                    </article>
                 </div>
 
-                <!-- Item 2 (2024) -->
-                <div class="id-timeline-item">
-                    <div class="id-timeline-left">
-                        <div class="id-year">2024</div>
-                        <div class="id-year-sub">Scaling Up</div>
-                        <div class="id-year-line"></div>
-                    </div>
-                    <div class="id-timeline-node">
-                        <div class="id-node-circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="id-timeline-card">
-                        <div class="id-card-content">
-                            <h3>Architecture Expansion</h3>
-                            <p>Transitioned into building production-ready CRM systems and high-concurrency Node.js backends. Achieved expertise in Supabase, Flutter, and serverless edge computing.</p>
-                        </div>
-                        <div class="id-card-illustration">
-                            <svg class="illustration-svg" viewBox="0 0 150 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="70" cy="50" r="35" fill="rgba(63, 143, 45, 0.06)" />
-                                <path d="M45 42C45 33.7 51.7 27 60 27C66.2 27 71.5 30.8 73.8 36.2C75.8 34.8 78.3 34 81 34C87.6 34 93 39.4 93 46C93 46.7 92.9 47.4 92.8 48.1C97.4 49.3 101 53.5 101 58.5C101 64.3 96.3 69 90.5 69H55V69" stroke="#3F8F2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255, 255, 255, 0.5)" />
-                                <path d="M102 68C102 70.8 111.4 73 123 73C134.6 73 144 70.8 144 68V58C144 60.8 134.6 63 123 63C111.4 63 102 60.8 102 58V68Z" stroke="#3F8F2D" stroke-width="2" fill="rgba(255, 255, 255, 0.8)" />
-                                <path d="M102 55C102 57.8 111.4 60 123 60C134.6 60 144 57.8 144 55V45C144 47.8 134.6 50 123 50C111.4 50 102 47.8 102 45V55Z" stroke="#3F8F2D" stroke-width="2" fill="rgba(255, 255, 255, 0.8)" />
-                                <path d="M102 42C102 44.8 111.4 47 123 47C134.6 47 144 44.8 144 42C144 39.2 134.6 37 123 37C111.4 37 102 39.2 102 42Z" stroke="#3F8F2D" stroke-width="2" fill="rgba(255, 255, 255, 0.8)" />
-                                <path d="M102 42C102 44.8 111.4 47 123 47C134.6 47 144 44.8 144 42" stroke="#3F8F2D" stroke-width="2" />
-                                <circle cx="35" cy="65" r="4" stroke="#3F8F2D" stroke-width="1.5" fill="#ffffff" />
-                                <circle cx="65" cy="65" r="4" stroke="#3F8F2D" stroke-width="1.5" fill="#ffffff" />
-                                <path d="M35 61V58H102" stroke="#3F8F2D" stroke-width="1.5" stroke-linecap="round" />
-                                <path d="M65 61V65" stroke="#3F8F2D" stroke-width="1.5" stroke-linecap="round" />
-                            </svg>
-                        </div>
-                    </div>
+                <div class="ms-item">
+                    <div class="ms-year">2024<small>First real work</small></div>
+                    <div class="ms-dot"></div>
+                    <article class="ms-card">
+                        <span class="ms-tag">Research · Internship</span>
+                        <h3>Presented at ICSIE 2024, then my first ML internship</h3>
+                        <div class="ms-where">ICSIE conference · Litz Tech, Machine Learning Intern (Oct 2024 – Feb 2025)</div>
+                        <ul>
+                            <li>Presented SASAP, our academic and skill assessment platform, at the ICSIE 2024 conference.</li>
+                            <li>At Litz Tech, built regression models that predict crop yield from weather and soil data.</li>
+                            <li>Did the unglamorous part too: cleaning data, engineering features and charting the results.</li>
+                        </ul>
+                        <div class="ms-chips"><span>scikit-learn</span><span>pandas</span><span>Regression</span></div>
+                    </article>
                 </div>
 
-                <!-- Item 3 (2025) -->
-                <div class="id-timeline-item">
-                    <div class="id-timeline-left">
-                        <div class="id-year">2025</div>
-                        <div class="id-year-sub">Where I Build Now</div>
-                        <div class="id-year-line"></div>
-                    </div>
-                    <div class="id-timeline-node">
-                        <div class="id-node-circle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4.5 16.5c-1.5 1.25-2.5 3.5-2.5 3.5s2.25-1 3.5-2.5"></path>
-                                <path d="M12 12l9-9-3 12-6 3-3-3-3-6 6-3 9 9"></path>
-                                <path d="M9 15l3 3"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="id-timeline-card">
-                        <div class="id-card-content">
-                            <h3>Engineering @ CloseFuture</h3>
-                            <p>Joining the elite product team at CloseFuture to ship high-stakes digital experiences. Focused on bridging the gap between complex logic and premium UI/UX.</p>
-                        </div>
-                        <div class="id-card-illustration">
-                            <svg class="illustration-svg" viewBox="0 0 150 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="60" cy="55" r="35" fill="rgba(63, 143, 45, 0.06)" />
-                                <circle cx="60" cy="55" r="32" stroke="#3F8F2D" stroke-dasharray="2 2" stroke-width="1.2" />
-                                <circle cx="60" cy="55" r="24" stroke="#3F8F2D" stroke-width="1.5" fill="rgba(255, 255, 255, 0.4)" />
-                                <circle cx="60" cy="55" r="14" stroke="#3F8F2D" stroke-width="1.5" />
-                                <circle cx="60" cy="55" r="5" stroke="#3F8F2D" stroke-width="1.5" fill="#3F8F2D" />
-                                <path d="M15 90L56 59" stroke="#3F8F2D" stroke-width="2.5" stroke-linecap="round" />
-                                <path d="M51 55L57 57L55 63" stroke="#3F8F2D" stroke-width="2" stroke-linejoin="round" fill="#3F8F2D" />
-                                <path d="M15 90L22 83M18 93L25 86" stroke="#3F8F2D" stroke-width="2" />
-                                <line x1="110" y1="75" x2="140" y2="75" stroke="#3F8F2D" stroke-width="1.5" />
-                                <line x1="110" y1="45" x2="110" y2="75" stroke="#3F8F2D" stroke-width="1.5" />
-                                <rect x="114" y="60" width="4" height="15" rx="1" fill="#3F8F2D" opacity="0.6" stroke="#3F8F2D" stroke-width="1" />
-                                <rect x="122" y="52" width="4" height="23" rx="1" fill="#3F8F2D" opacity="0.8" stroke="#3F8F2D" stroke-width="1" />
-                                <rect x="130" y="44" width="4" height="31" rx="1" fill="#3F8F2D" stroke="#3F8F2D" stroke-width="1" />
-                            </svg>
-                        </div>
-                    </div>
+                <div class="ms-item">
+                    <div class="ms-year">2025<small>Shipping</small></div>
+                    <div class="ms-dot"></div>
+                    <article class="ms-card">
+                        <span class="ms-tag">Internship · Graduation</span>
+                        <h3>Full-stack intern at CloseFuture, then graduated</h3>
+                        <div class="ms-where">CloseFuture, Full Stack Developer Intern (Feb – May 2025)</div>
+                        <ul>
+                            <li>Built a personal finance app with FlutterFlow and Supabase: budgets, shared wallets, rewards and secure login.</li>
+                            <li>Finished my B.Tech in AI &amp; ML and started building products of my own.</li>
+                        </ul>
+                        <div class="ms-chips"><span>FlutterFlow</span><span>Supabase</span><span>Flutter</span></div>
+                    </article>
                 </div>
-            </div>
 
-            <!-- Timeline Quote Box -->
-            <div class="timeline-quote-container">
-                <div class="timeline-quote-box">
-                    <span class="quote-icon">“</span>
-                    <p class="quote-text">Every line of code is a step forward. Every milestone, a story in progress.</p>
+                <div class="ms-item is-now">
+                    <div class="ms-year">2026<small>Now</small></div>
+                    <div class="ms-dot"></div>
+                    <article class="ms-card">
+                        <span class="ms-tag">Education · Building</span>
+                        <h3>M.Tech in Data Science <span class="ms-now-pill">IN PROGRESS</span></h3>
+                        <div class="ms-where">Amity University</div>
+                        <ul>
+                            <li>Studying data science in depth: statistics, machine learning and working with real data at scale.</li>
+                            <li>Building alongside it: Market Analyser, AgentGo's AI calls, EarnTrack and Kordexa.</li>
+                            <li>Writing about what I build on the <a href="blog.html" style="color:#d9f99d;">blog</a>.</li>
+                        </ul>
+                        <div class="ms-chips"><span>Data Science</span><span>pandas</span><span>FastAPI</span><span>Voice AI</span></div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Resume Previewer -->
-        <section class="resume-preview-section" id="resume-section">
-            <div class="section-header">
-                <span class="section-label">📜 Official Records</span>
-                <h2 class="section-title">Resume Preview</h2>
+        <!-- Resume preview -->
+        <section class="rs-section" id="resume-section">
+            <div class="rs-head">
+                <span class="rs-kicker">Resume</span>
+                <h2 class="rs-title">The one-page <em>version</em></h2>
+                <p class="rs-sub">Everything above on a single page. Read it here, open it in a new tab or download the PDF.</p>
             </div>
-
-            <div class="resume-viewer-container">
-                <!-- Desktop Only: Advanced Embed -->
-                <div class="desktop-viewer">
-                    <iframe
-                        src="https://kfcqfaqkxbsvjatzjxfd.supabase.co/storage/v1/object/public/resumes/Cibirajan%20V%20Resume.pdf"
-                        class="resume-viewer-iframe"></iframe>
+            <div class="rs-frame">
+                <div class="rs-viewer">
+                    <iframe src="../resume/Cibirajan-V-Resume.pdf#view=FitH&amp;toolbar=0" title="Cibirajan V resume" loading="lazy"></iframe>
                 </div>
-
-                <!-- Mobile Only: Professional Identity Panel -->
-                <div class="mobile-resume-cta">
-                    <div class="identity-resume-card">
-                        <div class="resume-hero-icon">📄</div>
-                        <h2 class="identity-resume-title">View Full Credentials</h2>
-                        <p class="identity-resume-desc">Comprehensive technical overview, complete project milestones,
-                            and professional endorsements.</p>
-
-                        <a href="https://kfcqfaqkxbsvjatzjxfd.supabase.co/storage/v1/object/public/resumes/Cibirajan%20V%20Resume.pdf"
-                            target="_blank" class="btn-resume-mobile">
-                            <span>VIEW RESUME</span>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
-                        </a>
+                <aside class="rs-side">
+                    <h3>Cibirajan V</h3>
+                    <ul class="rs-meta">
+                        <li><b>Studying</b>M.Tech Data Science, Amity University</li>
+                        <li><b>Degree</b>B.Tech AI &amp; ML, M.Kumarasamy College of Engineering</li>
+                        <li><b>Internships</b>CloseFuture (full stack) · Litz Tech (machine learning)</li>
+                        <li><b>Format</b>PDF · 1 page</li>
+                    </ul>
+                    <div class="rs-actions">
+                        <a class="rs-btn primary" href="../resume/Cibirajan-V-Resume.pdf" download>Download PDF</a>
+                        <a class="rs-btn ghost" href="../resume/Cibirajan-V-Resume.pdf" target="_blank" rel="noopener">Open in new tab ↗</a>
                     </div>
-                </div>
+                </aside>
             </div>
         </section>
     </main>
 
     <global-footer></global-footer>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        // Load live resume from Supabase
-        (async function() {
-            const SUPABASE_URL = 'https://kfcqfaqkxbsvjatzjxfd.supabase.co';
-            const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmY3FmYXFreGJzdmphdHpqeGZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3NDg4ODksImV4cCI6MjA4OTMyNDg4OX0.ReAzLZ_uxSeXoNIIA0oTSnjdvNjP48HxpMA_X6BpXbs';
-            
-            const waitForSupabase = () => {
-                return new Promise((resolve) => {
-                    const check = () => {
-                        if (window.supabase) resolve();
-                        else setTimeout(check, 50);
-                    };
-                    check();
-                });
-            };
-            
-            const renderMilestones = (milestones) => {
-                const grid = document.querySelector('.id-timeline-grid');
-                if (!grid) return;
-                
-                const renderSvgOrImg = (content, className = '', defaultContent = '') => {
-                    if (!content || !content.trim()) return defaultContent;
-                    if (content.trim().startsWith('<svg') || content.trim().startsWith('<div')) {
-                        return content;
-                    }
-                    return `<img src="${content}" class="${className}" style="max-width: 100%; max-height: 100%; object-fit: contain;">`;
-                };
-                
-                grid.innerHTML = milestones.map(item => {
-                    const defaultIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
-                    const defaultIllustration = `<svg class="illustration-svg" viewBox="0 0 150 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="75" cy="50" r="35" fill="rgba(63, 143, 45, 0.06)" /><rect x="35" y="25" width="80" height="50" rx="6" stroke="#3F8F2D" stroke-width="2" fill="rgba(255, 255, 255, 0.6)" /><path d="M50 42 L65 57 L100 32" stroke="#3F8F2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
-                    
-                    const iconContent = renderSvgOrImg(item.icon_svg, 'icon-img', defaultIcon);
-                    const illustrationContent = renderSvgOrImg(item.illustration_svg, 'illustration-svg', defaultIllustration);
-                    
-                    return `
-                    <div class="id-timeline-item">
-                        <div class="id-timeline-left">
-                            <div class="id-year">${item.year}</div>
-                            <div class="id-year-sub">${item.year_subtitle}</div>
-                            <div class="id-year-line"></div>
-                        </div>
-                        <div class="id-timeline-node">
-                            <div class="id-node-circle">
-                                ${iconContent}
-                            </div>
-                        </div>
-                        <div class="id-timeline-card">
-                            <div class="id-card-content">
-                                <h3>${item.heading}</h3>
-                                <p>${item.description}</p>
-                            </div>
-                            <div class="id-card-illustration">
-                                ${illustrationContent}
-                            </div>
-                        </div>
-                    </div>
-                    `;
-                }).join('');
-
-                // After grid rendering, inline SVG images to allow CSS styling/color changes
-                setTimeout(() => {
-                    document.querySelectorAll('.id-node-circle img[src$=".svg"], .id-card-illustration img[src$=".svg"]').forEach(async img => {
-                        try {
-                            const res = await fetch(img.src);
-                            if (res.ok) {
-                                const text = await res.text();
-                                const parser = new DOMParser();
-                                const doc = parser.parseFromString(text, 'image/svg+xml');
-                                const svg = doc.querySelector('svg');
-                                if (svg) {
-                                    // Copy attributes
-                                    svg.setAttribute('class', img.className);
-                                    svg.setAttribute('style', img.getAttribute('style') || '');
-                                    img.replaceWith(svg);
-                                }
-                            }
-                        } catch (e) {
-                            console.warn('Failed to inline SVG:', e);
-                        }
-                    });
-                }, 100);
-            };
-
-            try {
-                await waitForSupabase();
-                const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-                
-                // Fetch the live resume
-                const { data, error } = await supabase
-                    .from('resumes')
-                    .select('url')
-                    .eq('is_live', true)
-                    .limit(1);
-                    
-                if (error) throw error;
-                
-                if (data && data.length > 0 && data[0].url) {
-                    const liveResumeUrl = data[0].url;
-                    
-                    // Show download button in hero and update link
-                    const downloadBtn = document.querySelector('a[download].nav-btn-pill');
-                    if (downloadBtn) {
-                        downloadBtn.href = liveResumeUrl;
-                        downloadBtn.style.display = '';
-                    }
-                    
-                    // Update desktop iframe preview
-                    const iframeViewer = document.querySelector('.resume-viewer-iframe');
-                    if (iframeViewer) {
-                        iframeViewer.src = liveResumeUrl;
-                    }
-                    
-                    // Update mobile view button
-                    const mobileViewBtn = document.querySelector('.btn-resume-mobile');
-                    if (mobileViewBtn) {
-                        mobileViewBtn.href = liveResumeUrl;
-                    }
-
-                    // Show the entire resume section
-                    const resumeSection = document.getElementById('resume-section');
-                    if (resumeSection) {
-                        resumeSection.style.display = '';
-                    }
-
-                    // Show hire me elements
-                    const hireCloud = document.querySelector('.hire-cloud');
-                    if (hireCloud) hireCloud.style.display = '';
-                    const hireArrow = document.querySelector('.hire-arrow');
-                    if (hireArrow) hireArrow.style.display = '';
-                } else {
-                    // No live resume! Hide the download button, the preview section, and CTAs
-                    const downloadBtn = document.querySelector('a[download].nav-btn-pill');
-                    if (downloadBtn) {
-                        downloadBtn.style.display = 'none';
-                    }
-                    const resumeSection = document.getElementById('resume-section');
-                    if (resumeSection) {
-                        resumeSection.style.display = 'none';
-                    }
-                    const hireCloud = document.querySelector('.hire-cloud');
-                    if (hireCloud) {
-                        hireCloud.style.display = 'none';
-                    }
-                    const hireArrow = document.querySelector('.hire-arrow');
-                    if (hireArrow) {
-                        hireArrow.style.display = 'none';
-                    }
-                }
-
-                // Fetch milestones
-                const { data: milestones, error: milestonesError } = await supabase
-                    .from('milestones')
-                    .select('*')
-                    .order('sort_order', { ascending: true });
-                
-                if (milestonesError) {
-                    console.warn('Failed to load milestones:', milestonesError);
-                } else if (milestones && milestones.length > 0) {
-                    renderMilestones(milestones);
-                }
-            } catch (err) {
-                console.warn('Failed to load live credentials:', err);
-            }
-        })();
-    </script>
     <script src="../scripts/main.js" defer></script>
 </body>
 

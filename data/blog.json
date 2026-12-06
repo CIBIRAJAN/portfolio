@@ -3,7 +3,7 @@
     "slug": "signal-scanner-rsi-macd-boom-score",
     "title": "Building a Stock and Crypto Signal Scanner with pandas: RSI, MACD and a 0–100 Boom Score",
     "excerpt": "How Market Analyser turns 30 days of prices into one score per asset, the exact indicator maths in pandas, and the weighting rules behind the hot, warm and cold buckets.",
-    "date": "2026-12-07",
+    "date": "2026-12-06",
     "category": "Data Analysis",
     "tags": [
       "pandas",
@@ -18,7 +18,7 @@
     "slug": "decision-trees-heart-disease-recall",
     "title": "Decision Trees for Heart-Disease Risk: Why Recall Matters More Than Accuracy",
     "excerpt": "What building a cardiovascular-risk classifier on 13 clinical attributes taught me about choosing a model you can explain and a metric that matches the cost of a mistake.",
-    "date": "2026-12-09",
+    "date": "2026-12-06",
     "category": "Machine Learning",
     "tags": [
       "scikit-learn",
@@ -33,7 +33,7 @@
     "slug": "ai-voice-call-unit-economics",
     "title": "What One AI Voice Call Really Costs: Unit Economics from AgentGo",
     "excerpt": "A 23-second answered call used 166 voice credits. Here is how that becomes ₹3.50 per call, how it sets the pricing plans, and the dashboard that keeps the numbers honest.",
-    "date": "2026-12-11",
+    "date": "2026-12-06",
     "category": "AI Agents",
     "tags": [
       "Voice AI",
@@ -48,7 +48,7 @@
     "slug": "eda-checklist-before-modelling",
     "title": "The 6-Step EDA Checklist I Run Before Training Any Model",
     "excerpt": "Shape, types, missing values, distributions, relationships and leakage: a repeatable exploratory pass in pandas that catches the problems a model will happily learn.",
-    "date": "2026-12-14",
+    "date": "2026-12-06",
     "category": "Data Analysis",
     "tags": [
       "EDA",
@@ -63,7 +63,7 @@
     "slug": "trend-keywords-to-watchlist",
     "title": "From GitHub Trending to a Watchlist: Keyword Scoring and the Traps I Hit",
     "excerpt": "Market Analyser ranks tickers by how often their keywords show up in developer trends. The idea is simple; substring matching, double counting and stale data are not.",
-    "date": "2026-12-16",
+    "date": "2026-12-06",
     "category": "Data Engineering",
     "tags": [
       "Web scraping",
@@ -78,7 +78,7 @@
     "slug": "real-time-face-detection-opencv-mediapipe",
     "title": "Real-Time Face Detection in About 40 Lines with OpenCV and MediaPipe",
     "excerpt": "A line-by-line walk through a webcam face detector: colour spaces, the writeable flag, drawing detections and measuring FPS, plus what to change before you ship it.",
-    "date": "2026-12-18",
+    "date": "2026-12-06",
     "category": "Computer Vision",
     "tags": [
       "OpenCV",
@@ -93,7 +93,7 @@
     "slug": "wilder-rsi-vs-simple-rsi",
     "title": "Wilder's RSI vs Simple RSI: Why Your Numbers Don't Match the Chart",
     "excerpt": "Two formulas share the name RSI. I measured how far apart they drift over 436 days and why the simple one flagged \"oversold\" almost three times as often.",
-    "date": "2026-12-21",
+    "date": "2026-12-06",
     "category": "Data Analysis",
     "tags": [
       "pandas",
@@ -108,7 +108,7 @@
     "slug": "fastapi-cache-warming-background-loop",
     "title": "Caching a Slow Data API with a FastAPI Background Loop",
     "excerpt": "How Market Analyser answers in milliseconds while a full scan runs every 10 minutes in the background, plus four weak spots I found reviewing it.",
-    "date": "2026-12-23",
+    "date": "2026-12-06",
     "category": "Data Engineering",
     "tags": [
       "FastAPI",
@@ -123,7 +123,7 @@
     "slug": "retry-logic-for-ai-calls",
     "title": "Designing Retry Logic for AI Reminder Calls: Queues, Caps and the Paid Check",
     "excerpt": "The seven rules behind AgentGo's bulk and retry calls: never call someone who paid, sort failures before retrying, cap and space retries, and make double runs harmless.",
-    "date": "2026-12-25",
+    "date": "2026-12-06",
     "category": "AI Agents",
     "tags": [
       "Supabase",
@@ -138,7 +138,7 @@
     "slug": "kordexa-learning-coach-in-your-coding-agent",
     "title": "Building an AI Learning Coach That Lives in Your Coding Agent",
     "excerpt": "Kordexa's design: let the agent talk and let plain code do anything that must be exact. A 30-day minimum, real links that fail soft, a zero-dependency mailer and evidence-based progress.",
-    "date": "2026-12-28",
+    "date": "2026-12-06",
     "category": "AI Agents",
     "tags": [
       "Node.js",
