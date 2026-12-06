@@ -18,75 +18,18 @@ class ProjectShowcase extends HTMLElement {
     }
 
     async connectedCallback() {
-        // 1. Try to load from localStorage cache first (fastest)
-        let cached = null;
-        try {
-            cached = localStorage.getItem('portfolio_projects');
-            if (cached) {
-                this.allProjects = JSON.parse(cached).filter(p => p.is_archive !== true);
-                this.render();
-            }
-        } catch (e) {}
+        // Projects come only from the static data/projects.json file (no database).
+        // Clear any stale copy cached by the old Supabase-backed version.
+        try { localStorage.removeItem('portfolio_projects'); } catch (e) {}
 
-        // 2. If not cached, render skeleton loaders and load from local static JSON immediately
-        if (!this.allProjects || this.allProjects.length === 0) {
-            this.renderSkeleton();
-            await this.fallbackToLocal();
-        }
-
-        // 3. Query Supabase in the background
-        try {
-            await this.waitForSupabase();
-            
-            const { data: projects, error } = await this.supabase
-                .from('projects')
-                .select('*')
-                .order('created_at', { ascending: true });
-
-            if (error) throw error;
-
-            if (projects && projects.length > 0) {
-                const activeProjects = projects.filter(p => p.is_archive !== true);
-                const dataChanged = JSON.stringify(this.allProjects) !== JSON.stringify(activeProjects);
-                this.allProjects = activeProjects;
-                try {
-                    localStorage.setItem('portfolio_projects', JSON.stringify(activeProjects));
-                } catch (e) {}
-                
-                if (dataChanged) {
-                    this.render();
-                }
-            }
-        } catch (error) {
-            console.error('Failed to load projects from Supabase in background:', error);
-            // Fallback to local if we still have no data loaded
-            if (!this.allProjects || this.allProjects.length === 0) {
-                await this.fallbackToLocal();
-            }
-        }
-    }
-
-    async waitForSupabase() {
-        return new Promise((resolve) => {
-            const check = () => {
-                if (window.supabase) {
-                    this.supabase = window.supabase.createClient(
-                        'https://kfcqfaqkxbsvjatzjxfd.supabase.co',
-                        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmY3FmYXFreGJzdmphdHpqeGZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3NDg4ODksImV4cCI6MjA4OTMyNDg4OX0.ReAzLZ_uxSeXoNIIA0oTSnjdvNjP48HxpMA_X6BpXbs'
-                    );
-                    resolve();
-                } else {
-                    setTimeout(check, 50);
-                }
-            };
-            check();
-        });
+        this.renderSkeleton();
+        await this.fallbackToLocal();
     }
 
     async fallbackToLocal() {
         const pathPrefix = this.getPathPrefix();
         try {
-            const response = await fetch(`${pathPrefix}data/projects.json`);
+            const response = await fetch(`${pathPrefix}data/projects.json`, { cache: 'no-cache' });
             const projects = await response.json();
             this.allProjects = projects.filter(p => p.is_archive !== true);
             this.render();
@@ -108,7 +51,7 @@ class ProjectShowcase extends HTMLElement {
     }
 
     renderSkeleton() {
-        const filters = ['All', 'Flutter', 'Supabase', 'Python', 'Stripe'];
+        const filters = ['All', 'Python', 'AI', 'Flutter', 'Supabase'];
         const filterNav = `
             <div class="project-filters">
                 ${filters.map(f => `
@@ -142,9 +85,9 @@ class ProjectShowcase extends HTMLElement {
         this.innerHTML = `
             <section class="section section-projects" id="projects">
                 <div class="section-header">
-                    <span class="section-label">👉 Builder Mode</span>
-                    <h2 class="section-title">What I've Built</h2>
-                    <p class="section-subtitle">Real products. Real users. Real impact.</p>
+                    <span class="section-label">Selected work</span>
+                    <h2 class="section-title">What I've <em>Built</em></h2>
+                    <p class="section-subtitle">Data products, ML models and AI agents, shipped end to end. Swipe or click to browse.</p>
                 </div>
 
                 ${filterNav}
@@ -230,6 +173,7 @@ class ProjectShowcase extends HTMLElement {
 
     updateSliderStates() {
         const N = this.cardElements.length;
+        requestAnimationFrame(() => this.playActivePreview());
         this.cardElements.forEach((card, index) => {
             card.className = 'slider-card';
             
@@ -345,7 +289,7 @@ class ProjectShowcase extends HTMLElement {
             }
         }
 
-        const filters = ['All', 'Flutter', 'Supabase', 'Python', 'Stripe'];
+        const filters = ['All', 'Python', 'AI', 'Flutter', 'Supabase'];
         const filterNav = `
             <div class="project-filters">
                 ${filters.map(f => `
@@ -362,9 +306,7 @@ class ProjectShowcase extends HTMLElement {
             return `
             <div class="slider-card" data-index="${index}" data-link="${pathPrefix}${projectLink}">
                 <div class="slider-card-content">
-                    <div class="slider-card-image-wrap">
-                        <img src="${project.image.startsWith('http') ? project.image : pathPrefix + project.image}" alt="${project.title}" class="slider-card-img" draggable="false">
-                    </div>
+                    ${this.renderMedia(project, pathPrefix)}
                     <div class="slider-card-info">
                         <div>
                             <div class="project-category">${project.category}</div>
@@ -393,9 +335,9 @@ class ProjectShowcase extends HTMLElement {
         this.innerHTML = `
             <section class="section section-projects" id="projects">
                 <div class="section-header">
-                    <span class="section-label">👉 Builder Mode</span>
-                    <h2 class="section-title">What I've Built</h2>
-                    <p class="section-subtitle">Real products. Real users. Real impact. Swipe or click to browse.</p>
+                    <span class="section-label">Selected work</span>
+                    <h2 class="section-title">What I've <em>Built</em></h2>
+                    <p class="section-subtitle">Data products, ML models and AI agents, shipped end to end. Swipe or click to browse.</p>
                 </div>
 
                 ${filterNav}
@@ -423,6 +365,74 @@ class ProjectShowcase extends HTMLElement {
         if (displayProjects.length > 0) {
             this.initSlider();
         }
+    }
+
+    // Card media: an animated device preview made from real app screens when
+    // the project has `preview.frames`, otherwise the project's cover image.
+    renderMedia(project, pathPrefix) {
+        const src = (path) => path.startsWith('http') ? path : pathPrefix + path;
+        const preview = project.preview;
+        if (!preview || !Array.isArray(preview.frames) || preview.frames.length === 0) {
+            return `<div class="slider-card-image-wrap">
+                        <img src="${src(project.image)}" alt="${project.title}" class="slider-card-img" draggable="false">
+                    </div>`;
+        }
+        const device = preview.device === 'phone' ? 'phone' : 'browser';
+        const frames = preview.frames.map((f, i) =>
+            `<img class="pv-frame${i === 0 ? ' is-on' : ''}" src="${src(f)}" alt="${i === 0 ? project.title + ' screen' : ''}" draggable="false" ${i === 0 ? '' : 'loading="lazy"'}>`
+        ).join('');
+        const dots = preview.frames.length > 1
+            ? `<div class="pv-progress">${preview.frames.map((_, i) => `<span class="${i === 0 ? 'is-on' : ''}"></span>`).join('')}</div>`
+            : '';
+        return `<div class="slider-card-image-wrap has-preview">
+                    <div class="project-preview is-${device}">
+                        <div class="pv-device"><div class="pv-screen">${frames}</div></div>
+                        ${dots}
+                    </div>
+                </div>`;
+    }
+
+    // Cross-fades the frames of the card in focus; tall screens scroll down first.
+    playActivePreview() {
+        clearTimeout(this.previewTimer);
+        const active = this.querySelector('.slider-card.card-active .project-preview');
+        if (!active) return;
+        const frames = [...active.querySelectorAll('.pv-frame')];
+        const dots = [...active.querySelectorAll('.pv-progress span')];
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let i = Math.max(0, frames.findIndex(f => f.classList.contains('is-on')));
+
+        const show = (idx) => {
+            frames.forEach((f, k) => {
+                const on = k === idx;
+                f.classList.toggle('is-on', on);
+                f.classList.remove('is-scrolling');
+                f.style.removeProperty('--pv-scroll');
+                if (on && !reduced) {
+                    const box = f.parentElement.clientHeight;
+                    const extra = f.offsetHeight - box;
+                    if (extra > 24) {
+                        f.style.setProperty('--pv-scroll', `-${extra}px`);
+                        f.style.setProperty('--pv-scroll-time', `${Math.min(6, 1.5 + extra / 120)}s`);
+                        requestAnimationFrame(() => f.classList.add('is-scrolling'));
+                    }
+                }
+            });
+            dots.forEach((d, k) => d.classList.toggle('is-on', k === idx));
+        };
+
+        show(i);
+        if (frames.length < 2 || reduced) return;
+        const tick = () => {
+            i = (i + 1) % frames.length;
+            show(i);
+            this.previewTimer = setTimeout(tick, 3400);
+        };
+        this.previewTimer = setTimeout(tick, 3400);
+    }
+
+    disconnectedCallback() {
+        clearTimeout(this.previewTimer);
     }
 
     setIndex(idx) {

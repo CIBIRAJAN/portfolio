@@ -4,15 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Case Study Details | Production Case Study</title>
+    <title>Case Study Details | Case Study</title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;700;900&family=Satisfy&family=Montserrat:wght@400;500;600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;700;900&family=Satisfy&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="../styles/main.css?v=6">
-    <link rel="stylesheet" href="../styles/project-style.css">
+    <link rel="stylesheet" href="../styles/projects-showcase.css?v=1">
+    <link rel="stylesheet" href="../styles/project-style.css?v=2">
     <style>
         .loading-screen {
             position: fixed;
@@ -42,7 +43,7 @@
     <!-- Cinematic Hero Section -->
     <header class="project-hero-modern">
         <div class="project-hero-content">
-            <div class="project-label-tag">● PRODUCTION CASE STUDY</div>
+            <div class="project-label-tag" id="dyn-label">● CASE STUDY</div>
             <h1 class="project-display-title" id="dyn-title">Project Title — <br><span style="color: var(--accent-lime);" id="dyn-title-accent">Case Study</span></h1>
             <p class="project-hero-subtitle" id="dyn-subtitle">A specialized platform built for high-performance operations, scalability, and impact.</p>
             <div class="project-tech-pills" id="dyn-tech-pills">
@@ -165,17 +166,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const SUPABASE_URL = 'https://kfcqfaqkxbsvjatzjxfd.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmY3FmYXFreGJzdmphdHpqeGZkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3NDg4ODksImV4cCI6MjA4OTMyNDg4OX0.ReAzLZ_uxSeXoNIIA0oTSnjdvNjP48HxpMA_X6BpXbs';
-        
-        let supabaseClient = null;
-        try {
-            if (window.supabase) {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-            }
-        } catch (err) {
-            console.warn('Failed to initialize Supabase client:', err);
-        }
+        // Case studies are read only from ../data/projects.json (no database).
 
         // Icon SVG map
         const icons = {
@@ -201,22 +192,43 @@
             default: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>`
         };
 
-        const simpleiconsMap = {
-            flutter: '025b96',
-            supabase: '3FCF8E',
-            stripe: '635BFF',
-            python: '3776AB',
-            react: '61DAFB',
-            nodedotjs: '339933',
-            socketdotio: '010101',
-            redis: 'DC382D',
-            fastapi: '009688',
-            numpy: '013243',
-            scikitlearn: 'F7931E',
-            tensorflow: 'FF6F00',
-            pandas: '150458',
-            flutterflow: '4285F4'
+        // Brand logos (Simple Icons slug + brand colour) for each tech name.
+        const brandIcons = {
+            'python': ['python', '3776AB'], 'flutter': ['flutter', '02569B'], 'flutterflow': ['flutterflow', '4B39EF'],
+            'supabase': ['supabase', '3FCF8E'], 'fastapi': ['fastapi', '009688'], 'pandas': ['pandas', '150458'],
+            'next.js': ['nextdotjs', '000000'], 'node.js': ['nodedotjs', '5FA04E'], 'typescript': ['typescript', '3178C6'],
+            'javascript': ['javascript', 'E3B200'], 'php': ['php', '777BB4'], 'mysql': ['mysql', '4479A1'],
+            'opencv': ['opencv', '5C3EE8'], 'npm': ['npm', 'CB3837'], 'react': ['react', '149ECA'],
+            'numpy': ['numpy', '013243'], 'scikit-learn': ['scikitlearn', 'F7931E'], 'tensorflow': ['tensorflow', 'FF6F00'],
+            'stripe': ['stripe', '635BFF'], 'redis': ['redis', 'DC382D']
         };
+
+        // Line icons (24x24, stroke) for concepts that have no brand logo.
+        const conceptPaths = {
+            'machine learning': '<circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6 7l3.5 3M18 7l-3.5 3M6 17l3.5-3M18 17l-3.5-3"/>',
+            'deep learning': '<circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 7l3-1M7 7l3 4M7 17l3-4M7 17l3 1M14 5l3 6M14 12h3M14 19l3-6"/>',
+            'decision tree': '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v4M5 17v-3h14v3"/>',
+            'data analysis': '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+            'ai agents': '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/>',
+            'voice ai': '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>',
+            'edge functions': '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+            'real-time': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+            'iot': '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/>',
+            'agritech': '<path d="M12 22V12M12 12C12 7 8 4 3 4c0 5 4 8 9 8zM12 14c0-4 3-7 9-7 0 4-3 7-9 7z"/>',
+            'enterprise sync': '<path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M21 4v5h-5M3 20v-5h5"/>',
+            'academic tech': '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+            'skill mapping': '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 6h8M7 8l4 8M17 8l-4 8"/>'
+        };
+        const defaultConcept = '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>';
+
+        function techIcon(name) {
+            const key = name.trim().toLowerCase();
+            const brand = brandIcons[key];
+            if (brand) {
+                return `<img src="https://cdn.simpleicons.org/${brand[0]}/${brand[1]}" alt="" width="16" height="16" onerror="this.parentNode.classList.add('is-fallback');this.remove()"">`;
+            }
+            return `<svg viewBox="0 0 24 24" aria-hidden="true">${conceptPaths[key] || defaultConcept}</svg>`;
+        }
 
         async function initPage() {
             const urlParams = new URLSearchParams(window.location.search);
@@ -230,37 +242,12 @@
 
             let project = null;
 
-            // 1. Try fetching from Supabase
-            if (supabaseClient) {
-                try {
-                    // Check if id is a UUID, otherwise it's a slug
-                    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
-                    let query = supabaseClient.from('projects').select('*');
-                    if (isUuid) {
-                        query = query.eq('id', id);
-                    } else {
-                        // Fallback to match by link ending (e.g. project-fintech.html)
-                        query = query.like('link', `%${id}%`);
-                    }
-                    
-                    const { data, error } = await query;
-                    if (!error && data && data.length > 0) {
-                        project = data[0];
-                    }
-                } catch (e) {
-                    console.warn('Supabase fetch failed, trying local backup:', e);
-                }
-            }
-
-            // 2. Fallback to local projects.json
-            if (!project) {
-                try {
-                    const res = await fetch('../data/projects.json');
-                    const localProjects = await res.json();
-                    project = localProjects.find(p => p.id === id || p.link.includes(id));
-                } catch (e) {
-                    console.error('Local fetch failed too:', e);
-                }
+            try {
+                const res = await fetch('../data/projects.json', { cache: 'no-cache' });
+                const localProjects = await res.json();
+                project = localProjects.find(p => p.id === id || (p.link && p.link.includes(id)));
+            } catch (e) {
+                console.error('Failed to load projects.json:', e);
             }
 
             if (!project) {
@@ -276,7 +263,8 @@
             const data = project.case_study_data || {};
             
             // Document Title
-            document.title = `${project.title} | Production Case Study`;
+            document.title = `${project.title} | Case Study`;
+            document.getElementById('dyn-label').innerText = `● ${project.case_study_label || 'CASE STUDY'}`;
 
             // Display Title & Accent
             const displayTitleEl = document.getElementById('dyn-title');
@@ -310,17 +298,9 @@
             
             const techList = project.tech || [];
             techList.forEach(t => {
-                const cleanTech = t.toLowerCase().replace(/\s+/g, '').replace(/\./g, 'dot');
-                const brandColor = simpleiconsMap[cleanTech];
-                
                 const pill = document.createElement('span');
                 pill.className = 'tech-pill-modern';
-                
-                if (brandColor) {
-                    pill.innerHTML = `<img src="https://cdn.simpleicons.org/${cleanTech}/${brandColor}" style="width: 14px; height: 14px; object-fit: contain;" alt="${t}"> ${t}`;
-                } else {
-                    pill.innerHTML = `${icons.default} ${t}`;
-                }
+                pill.innerHTML = `<span class="tech-pill-icon">${techIcon(t)}</span><span class="tech-pill-label">${t}</span>`;
                 pillsContainer.appendChild(pill);
             });
 

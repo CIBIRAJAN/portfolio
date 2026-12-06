@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article | Cibirajan V</title>
+    <meta name="description" content="Notes on data analysis, machine learning and AI agents from real projects.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Satisfy&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/main.css?v=6">
+    <link rel="stylesheet" href="../styles/blog.css?v=1">
+    <script src="../scripts/blog.js?v=1"></script>
+    <script src="../scripts/glass-surface.js" defer></script>
+    <script src="../components/nav.js" defer></script>
+    <script src="../components/footer.js" defer></script>
+    <style>
+        .nav-back {
+            position: fixed; top: 32px; left: 32px; z-index: 1000;
+            background: #14210F; color: #fff; padding: 11px 22px; border-radius: 100px;
+            text-decoration: none; font-weight: 600; font-family: 'Inter', sans-serif; font-size: 0.92rem;
+            display: flex; align-items: center; gap: 10px; transition: transform 0.3s ease;
+        }
+        .nav-back:hover { transform: scale(1.04); }
+    </style>
+</head>
+<body class="post-page">
+    <a href="blog.html" class="nav-back"><span>←</span> All articles</a>
+
+    <main id="post-root">
+        <div class="post-missing"><p>Loading article…</p></div>
+    </main>
+
+    <global-footer></global-footer>
+
+    <script>
+        (async function () {
+            const root = document.getElementById('post-root');
+            const params = new URLSearchParams(location.search);
+            const slug = params.get('slug');
+            const preview = params.get('preview') === '1';
+            const esc = Blog.escapeHtml;
+
+            const missing = (msg) => {
+                root.innerHTML = `<div class="post-missing">
+                    <h1 class="post-title" style="font-size:2rem">${msg}</h1>
+                    <p class="post-dek" style="margin:0 auto 24px">Browse the published articles instead.</p>
+                    <a class="blog-card-more" href="blog.html">All articles →</a></div>`;
+            };
+
+            try {
+                const all = await Blog.loadIndex('../');
+                const post = all.find(p => p.slug === slug);
+                if (!post) return missing('Article not found');
+                if (!Blog.isPublished(post) && !preview) {
+                    return missing(`This article goes live on ${Blog.formatDate(post.date)}`);
+                }
+
+                const res = await fetch(`../blog/posts/${encodeURIComponent(post.slug)}.md`, { cache: 'no-cache' });
+                if (!res.ok) return missing('Article not found');
+                const md = await res.text();
+                const { html, toc } = Blog.renderMarkdown(md);
+
+                document.title = `${post.title} | Cibirajan V`;
+                const desc = document.querySelector('meta[name="description"]');
+                if (desc) desc.setAttribute('content', post.excerpt);
+
+                const related = all
+                    .filter(p => p.slug !== post.slug && Blog.isPublished(p))
+                    .sort((a, b) => (b.category === post.category) - (a.category === post.category))
+                    .slice(0, 3);
+
+                root.innerHTML = `
+                    <header class="post-hero">
+                        <div class="post-crumbs"><a href="blog.html">Blog</a> / ${esc(post.category || '')}</div>
+                        <h1 class="post-title">${esc(post.title)}</h1>
+                        <p class="post-dek">${esc(post.excerpt)}</p>
+                        <div class="post-meta">
+                            <span class="post-author"><span class="post-avatar">CV</span> Cibirajan V</span>
+                            <span>${Blog.formatDate(post.date)}</span>
+                            <span>${Blog.readMinutes(md)} min read</span>
+                            <span class="post-tags">${(post.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</span>
+                        </div>
+                    </header>
+                    <div class="post-cover-wrap">${Blog.coverHtml(post, '../')}</div>
+                    <div class="post-layout">
+                        <nav class="post-toc" aria-label="On this page">
+                            <div class="post-toc-title">On this page</div>
+                            ${toc.map(t => `<a href="#${t.id}">${esc(t.text)}</a>`).join('')}
+                        </nav>
+                        <article class="post-body">${html}</article>
+                    </div>
+                    ${related.length ? `<section class="post-related"><h2>Keep reading</h2><div class="post-related-grid">
+                        ${related.map(r => `<a class="blog-card" href="post.html?slug=${encodeURIComponent(r.slug)}">
+                            ${Blog.coverHtml(r, '../')}
+                            <div class="blog-card-content">
+                                <div class="blog-card-meta"><span class="blog-card-cat">${esc(r.category || '')}</span><span class="blog-card-date">${Blog.formatDate(r.date)}</span></div>
+                                <h3 class="blog-card-title">${esc(r.title)}</h3>
+                            </div></a>`).join('')}
+                    </div></section>` : ''}`;
+
+                // Highlight the current section in the table of contents
+                const links = [...root.querySelectorAll('.post-toc a')];
+                const heads = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) {
+                            links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
+                        }
+                    });
+                }, { rootMargin: '-20% 0px -70% 0px' });
+                heads.forEach(h => io.observe(h));
+            } catch (err) {
+                console.error(err);
+                missing('Could not load this article');
+            }
+        })();
+    </script>
+</body>
+</html>

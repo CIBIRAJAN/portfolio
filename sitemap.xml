@@ -5,53 +5,68 @@
         <lastmod>2026-05-05</lastmod>
         <priority>1.0</priority>
     </url>
-    <url>
+  <url>
         <loc>https://cibirajan.vercel.app/pages/about-us</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.8</priority>
     </url>
-    <url>
+  <url>
         <loc>https://cibirajan.vercel.app/pages/blog</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.7</priority>
     </url>
-    <url>
-        <loc>https://cibirajan.vercel.app/projects/project-agentgo</loc>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=market-analyser</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.9</priority>
     </url>
-    <url>
-        <loc>https://cibirajan.vercel.app/projects/project-agri-ai</loc>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=846cd90b-c500-4e9a-8405-7cf56de13ea1</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.9</priority>
     </url>
-    <url>
-        <loc>https://cibirajan.vercel.app/projects/project-cardio-ai</loc>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=a83c2fb4-7251-496a-8361-e15345953677</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.9</priority>
     </url>
-    <url>
-        <loc>https://cibirajan.vercel.app/projects/project-fintech</loc>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=c3bac5f9-b445-44b2-ba85-f2afbb101e39</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.9</priority>
     </url>
-    <url>
-        <loc>https://cibirajan.vercel.app/projects/project-internal-comm</loc>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=996db255-8b74-42cb-b76d-73a4e36cd701</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.9</priority>
     </url>
-    <url>
-        <loc>https://cibirajan.vercel.app/projects/project-sasa</loc>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=kordexa</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.9</priority>
     </url>
-    <url>
-        <loc>https://cibirajan.vercel.app/projects/project-transport</loc>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=computer-vision</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.9</priority>
     </url>
-    <url>
-        <loc>https://cibirajan.vercel.app/projects/project-workspace</loc>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=dd43d5a1-7020-4117-9527-069de1b23e49</loc>
+        <lastmod>2026-05-05</lastmod>
+        <priority>0.9</priority>
+    </url>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=dda4236c-73cb-430f-831a-41b840d7aed6</loc>
+        <lastmod>2026-05-05</lastmod>
+        <priority>0.9</priority>
+    </url>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=a9f9a73f-1e6b-465a-845c-c57a5b70d00d</loc>
+        <lastmod>2026-05-05</lastmod>
+        <priority>0.9</priority>
+    </url>
+  <url>
+        <loc>https://cibirajan.vercel.app/projects/project-detail?id=2c5ff661-4b4f-47c9-b968-5d4ef77eedfa</loc>
         <lastmod>2026-05-05</lastmod>
         <priority>0.9</priority>
     </url>

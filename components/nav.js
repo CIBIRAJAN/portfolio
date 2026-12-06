@@ -72,8 +72,8 @@ class GlobalNav extends HTMLElement {
         const path = window.location.pathname.toLowerCase();
         let currentPage = 'home';
         
-        if (path.includes('blog.html')) currentPage = 'blog';
-        else if (path.includes('about-us.html')) currentPage = 'about';
+        if (/\/pages\/(blog|post)/.test(path)) currentPage = 'blog';
+        else if (path.includes('about-us')) currentPage = 'about';
         else if (path.includes('/projects/')) currentPage = 'projects';
         else if (path.includes('index.html') || path.endsWith('/')) currentPage = 'home';
 

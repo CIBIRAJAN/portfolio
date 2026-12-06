@@ -97,23 +97,62 @@
 }
 
 .tech-pill-modern {
-    padding: 8px 20px;
-    border: 1px solid rgba(101, 163, 13, 0.15);
+    height: 38px;
+    padding: 0 16px 0 6px;
+    border: 1px solid rgba(101, 163, 13, 0.18);
     border-radius: var(--radius-full);
     font-family: var(--font-body);
     font-size: 0.85rem;
     font-weight: 600;
+    line-height: 1;
     color: #1E4D12;
     background: #ffffff;
-    box-shadow: 0 4px 10px rgba(101, 163, 13, 0.03);
+    box-shadow: 0 4px 10px rgba(101, 163, 13, 0.04);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 9px;
+    white-space: nowrap;
 }
 
-.tech-pill-modern .pill-icon {
-    font-size: 1rem;
-    color: #65a30d;
+/* Every pill gets the same 26px icon chip with a 16px icon inside */
+.tech-pill-icon {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 50%;
+    background: #F4F9EC;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tech-pill-icon img,
+.tech-pill-icon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    object-fit: contain;
+}
+
+.tech-pill-icon svg {
+    fill: none;
+    stroke: #4D7C0F;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tech-pill-icon.is-fallback::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #65a30d;
+}
+
+.tech-pill-label {
+    display: inline-block;
+    transform: translateY(0.5px);
 }
 
 .project-hero-right {

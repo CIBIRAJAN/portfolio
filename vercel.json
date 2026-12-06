@@ -5,22 +5,40 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-XSS-Protection", "value": "1; mode=block" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/styles/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
       ]
     }
   ],
@@ -28,6 +46,86 @@
     {
       "source": "/portfolio",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-cardio-ai",
+      "destination": "/projects/project-detail?id=846cd90b-c500-4e9a-8405-7cf56de13ea1",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-cardio-ai.html",
+      "destination": "/projects/project-detail?id=846cd90b-c500-4e9a-8405-7cf56de13ea1",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-agri-ai",
+      "destination": "/projects/project-detail?id=a83c2fb4-7251-496a-8361-e15345953677",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-agri-ai.html",
+      "destination": "/projects/project-detail?id=a83c2fb4-7251-496a-8361-e15345953677",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-agentgo",
+      "destination": "/projects/project-detail?id=c3bac5f9-b445-44b2-ba85-f2afbb101e39",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-agentgo.html",
+      "destination": "/projects/project-detail?id=c3bac5f9-b445-44b2-ba85-f2afbb101e39",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-fintech",
+      "destination": "/projects/project-detail?id=996db255-8b74-42cb-b76d-73a4e36cd701",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-fintech.html",
+      "destination": "/projects/project-detail?id=996db255-8b74-42cb-b76d-73a4e36cd701",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-sasa",
+      "destination": "/projects/project-detail?id=dd43d5a1-7020-4117-9527-069de1b23e49",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-sasa.html",
+      "destination": "/projects/project-detail?id=dd43d5a1-7020-4117-9527-069de1b23e49",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-transport",
+      "destination": "/projects/project-detail?id=dda4236c-73cb-430f-831a-41b840d7aed6",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-transport.html",
+      "destination": "/projects/project-detail?id=dda4236c-73cb-430f-831a-41b840d7aed6",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-internal-comm",
+      "destination": "/projects/project-detail?id=a9f9a73f-1e6b-465a-845c-c57a5b70d00d",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-internal-comm.html",
+      "destination": "/projects/project-detail?id=a9f9a73f-1e6b-465a-845c-c57a5b70d00d",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-workspace",
+      "destination": "/projects/project-detail?id=2c5ff661-4b4f-47c9-b968-5d4ef77eedfa",
+      "permanent": true
+    },
+    {
+      "source": "/projects/project-workspace.html",
+      "destination": "/projects/project-detail?id=2c5ff661-4b4f-47c9-b968-5d4ef77eedfa",
       "permanent": true
     }
   ]

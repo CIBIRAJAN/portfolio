@@ -1,0 +1,295 @@
+/* =========================================================
+   "What I've Built" section — typography and animated previews
+   Loaded after main.css; every rule is scoped to .section-projects
+   so the rest of the landing page keeps its design.
+   Fonts: Instrument Sans (headings), Instrument Serif (accent),
+   Inter (body), JetBrains Mono (labels).
+   ========================================================= */
+
+.section-projects {
+    --ps-heading: 'Instrument Sans', 'Inter', system-ui, sans-serif;
+    --ps-accent: 'Instrument Serif', Georgia, serif;
+    --ps-body: 'Inter', system-ui, sans-serif;
+    --ps-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --ps-ink: #14210F;
+    --ps-muted: #5A6657;
+    --ps-green: #3F8F2D;
+}
+
+/* ---------- Section header ---------- */
+.section-projects .section-label {
+    font-family: var(--ps-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    margin-bottom: 22px;
+}
+
+.section-projects .section-title {
+    font-family: var(--ps-heading);
+    font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--ps-ink);
+    margin-bottom: 18px;
+}
+
+.section-projects .section-title em {
+    font-family: var(--ps-accent);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ps-green);
+}
+
+.section-projects .section-subtitle {
+    font-family: var(--ps-body);
+    font-size: 1.12rem;
+    line-height: 1.6;
+    color: var(--ps-muted);
+    max-width: 560px;
+}
+
+/* ---------- Filters ---------- */
+.section-projects .filter-btn {
+    font-family: var(--ps-body);
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    padding: 10px 22px;
+}
+
+.section-projects .filter-btn.active {
+    font-weight: 600;
+}
+
+/* ---------- Card text ---------- */
+.section-projects .slider-card .project-category {
+    font-family: var(--ps-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--ps-green);
+    margin-bottom: 12px;
+}
+
+.section-projects .slider-card .project-title {
+    font-family: var(--ps-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--ps-ink);
+    margin-bottom: 12px;
+}
+
+.section-projects .slider-card.card-active .project-title {
+    font-size: 2rem;
+}
+
+.section-projects .slider-card .project-description {
+    font-family: var(--ps-body);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ps-muted);
+}
+
+.section-projects .slider-card.card-active .project-description {
+    font-size: 0.98rem;
+}
+
+.section-projects .slider-card .tech-badge {
+    font-family: var(--ps-body);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: #2F4A22;
+    background: #F2F7EB;
+    border: 1px solid rgba(63, 143, 45, 0.14);
+}
+
+.section-projects .slider-card .project-case-study-link {
+    font-family: var(--ps-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    text-transform: none;
+    margin-top: 14px;
+}
+
+/* ---------- Animated preview (device frame + real screens) ---------- */
+.section-projects .slider-card .slider-card-image-wrap.has-preview {
+    padding: 0;
+    background: radial-gradient(120% 90% at 20% 10%, #EAF5DF 0%, #D7EBC6 45%, #BFDDA6 100%);
+}
+
+.project-preview {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.project-preview .pv-device {
+    position: relative;
+    background: #0F1A0B;
+    box-shadow: 0 24px 50px rgba(20, 33, 15, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Browser frame */
+.project-preview.is-browser .pv-device {
+    width: 86%;
+    aspect-ratio: 16 / 10.6;
+    border-radius: 12px;
+    padding-top: 22px;
+}
+
+.project-preview.is-browser .pv-device::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    width: 34px;
+    height: 7px;
+    background:
+        radial-gradient(circle at 3.5px 3.5px, #FF6159 3.4px, transparent 3.6px),
+        radial-gradient(circle at 15.5px 3.5px, #FFBD2E 3.4px, transparent 3.6px),
+        radial-gradient(circle at 27.5px 3.5px, #28C941 3.4px, transparent 3.6px);
+}
+
+/* Phone frame */
+.project-preview.is-phone .pv-device {
+    height: 88%;
+    aspect-ratio: 9 / 19.5;
+    border-radius: 28px;
+    padding: 7px;
+}
+
+.project-preview .pv-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+}
+
+.project-preview.is-phone .pv-screen {
+    border-radius: 22px;
+}
+
+.project-preview .pv-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100%;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    opacity: 0;
+    transform: translateY(0);
+    transition: opacity 0.9s ease;
+}
+
+.project-preview .pv-frame.is-on {
+    opacity: 1;
+}
+
+/* Tall screenshots scroll down while they are on screen (distance set by JS) */
+.project-preview .pv-frame.is-on.is-scrolling {
+    transform: translateY(var(--pv-scroll, 0px));
+    transition: opacity 0.9s ease, transform var(--pv-scroll-time, 3.6s) cubic-bezier(0.45, 0, 0.25, 1) 0.6s;
+}
+
+.project-preview .pv-progress {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+    z-index: 2;
+}
+
+.project-preview .pv-progress span {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(20, 33, 15, 0.22);
+    transition: width 0.4s ease, background 0.4s ease;
+}
+
+.project-preview .pv-progress span.is-on {
+    width: 18px;
+    background: #3F8F2D;
+}
+
+.section-projects .slider-card.card-active:hover .project-preview .pv-device {
+    transform: translateY(-4px) scale(1.02);
+}
+
+.section-projects .slider-card.card-active:hover .slider-card-image-wrap img.pv-frame {
+    transform: translateY(var(--pv-scroll, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-preview .pv-frame { transition: none !important; transform: none !important; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    .section-projects .section-title {
+        font-size: 2.5rem;
+    }
+
+    .section-projects .section-subtitle {
+        font-size: 0.98rem;
+    }
+
+    .section-projects .slider-card .project-title,
+    .section-projects .slider-card.card-active .project-title {
+        font-size: 1.35rem !important;
+    }
+
+    .section-projects .slider-card .project-description,
+    .section-projects .slider-card.card-active .project-description {
+        font-size: 0.88rem !important;
+    }
+
+    .section-projects .slider-card .slider-card-image-wrap.has-preview,
+    .section-projects .slider-card.card-active .slider-card-image-wrap.has-preview {
+        padding: 0 !important;
+    }
+
+    .project-preview.is-browser .pv-device {
+        width: 82%;
+    }
+
+    .project-preview.is-phone .pv-device {
+        height: 90%;
+        border-radius: 20px;
+        padding: 5px;
+    }
+
+    .project-preview.is-phone .pv-screen {
+        border-radius: 16px;
+    }
+
+    .project-preview .pv-progress {
+        bottom: 6px;
+    }
+}

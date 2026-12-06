@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "signal-scanner-rsi-macd-boom-score",
+    "title": "Building a Stock and Crypto Signal Scanner with pandas: RSI, MACD and a 0–100 Boom Score",
+    "excerpt": "How Market Analyser turns 30 days of prices into one score per asset, the exact indicator maths in pandas, and the weighting rules behind the hot, warm and cold buckets.",
+    "date": "2026-12-07",
+    "category": "Data Analysis",
+    "tags": ["pandas", "Technical indicators", "Python"],
+    "cover_word": "RSI · MACD",
+    "tone": "green",
+    "project": "market-analyser"
+  },
+  {
+    "slug": "decision-trees-heart-disease-recall",
+    "title": "Decision Trees for Heart-Disease Risk: Why Recall Matters More Than Accuracy",
+    "excerpt": "What building a cardiovascular-risk classifier on 13 clinical attributes taught me about choosing a model you can explain and a metric that matches the cost of a mistake.",
+    "date": "2026-12-09",
+    "category": "Machine Learning",
+    "tags": ["scikit-learn", "Classification", "Healthcare"],
+    "cover_word": "Recall > Accuracy",
+    "tone": "ink",
+    "project": "846cd90b-c500-4e9a-8405-7cf56de13ea1"
+  },
+  {
+    "slug": "ai-voice-call-unit-economics",
+    "title": "What One AI Voice Call Really Costs: Unit Economics from AgentGo",
+    "excerpt": "A 23-second answered call used 166 voice credits. Here is how that becomes ₹3.50 per call, how it sets the pricing plans, and the dashboard that keeps the numbers honest.",
+    "date": "2026-12-11",
+    "category": "AI Agents",
+    "tags": ["Voice AI", "Unit economics", "Analytics"],
+    "cover_word": "₹3.50 / call",
+    "tone": "violet",
+    "project": "c3bac5f9-b445-44b2-ba85-f2afbb101e39"
+  },
+  {
+    "slug": "eda-checklist-before-modelling",
+    "title": "The 6-Step EDA Checklist I Run Before Training Any Model",
+    "excerpt": "Shape, types, missing values, distributions, relationships and leakage: a repeatable exploratory pass in pandas that catches the problems a model will happily learn.",
+    "date": "2026-12-14",
+    "category": "Data Analysis",
+    "tags": ["EDA", "pandas", "Data quality"],
+    "cover_word": "EDA first",
+    "tone": "sand",
+    "project": null
+  },
+  {
+    "slug": "trend-keywords-to-watchlist",
+    "title": "From GitHub Trending to a Watchlist: Keyword Scoring and the Traps I Hit",
+    "excerpt": "Market Analyser ranks tickers by how often their keywords show up in developer trends. The idea is simple; substring matching, double counting and stale data are not.",
+    "date": "2026-12-16",
+    "category": "Data Engineering",
+    "tags": ["Web scraping", "NLP basics", "Python"],
+    "cover_word": "Hype → Signal",
+    "tone": "green",
+    "project": "market-analyser"
+  },
+  {
+    "slug": "real-time-face-detection-opencv-mediapipe",
+    "title": "Real-Time Face Detection in About 40 Lines with OpenCV and MediaPipe",
+    "excerpt": "A line-by-line walk through a webcam face detector: colour spaces, the writeable flag, drawing detections and measuring FPS, plus what to change before you ship it.",
+    "date": "2026-12-18",
+    "category": "Computer Vision",
+    "tags": ["OpenCV", "MediaPipe", "Python"],
+    "cover_word": "40 lines",
+    "tone": "ink",
+    "project": "computer-vision"
+  }
+]
